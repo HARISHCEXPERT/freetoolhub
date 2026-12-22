@@ -149,6 +149,7 @@ FreeToolHub is a static website built in vanilla JavaScript. Tool processing hap
 
 ## Guides
 
+- [CM Kamal Yojana UP: स्टेटस कैसे देखें, आखिरी तारीख और असली पोर्टल](https://freetoolhub.app/blog/cm-kamal-yojana-up-status-check)
 - [JEE Main 2027 photo and signature size in KB (Session 2)](https://freetoolhub.app/blog/jee-main-2027-photo-signature-size)
 - [JPEG XL now opens in Chrome and Firefox: what a JXL file is](https://freetoolhub.app/blog/jpeg-xl-jxl-chrome-firefox)
 - [Photo or signature rejected on a government form? Check these 7 things](https://freetoolhub.app/blog/photo-signature-rejected-fixes): Why exam and government portals reject a photo or signature even when the size looks right: minimum size, format, dimensions, filename and more, with fixes.
