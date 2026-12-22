@@ -1,0 +1,29 @@
+/* Styles for the standalone tool pages that do not load js/main.js */
+:root{--indigo:var(--accent);--indigo-hover:var(--accent-ink);--indigo-light:var(--accent-soft);--navy:var(--ink);--gray-50:#f9f8f6;--gray-100:#eeebe5;--gray-200:#e5e2dc;--gray-300:#d3cfc7;--gray-400:#72706a;--gray-600:#55534e;--green:#1f8a4c;--green-light:#e6f4eb}
+.tool-hero{max-width:1100px;margin:0 auto;padding:36px 24px 20px}
+.tool-hero h1{font-family:var(--display);font-size:32px;line-height:1.15;letter-spacing:-.03em;margin:10px 0 8px}
+.tool-hero p{color:var(--muted);margin:0;font-size:15.5px}
+.badge-free{display:inline-block;font-size:12px;font-weight:600;color:var(--accent-ink);background:var(--accent-soft);padding:4px 12px;border-radius:100px}
+body>.tool-body,.page-wrap>.tool-body{margin:0 auto;padding:0 24px 24px}
+.tool-body>*{min-width:0}
+.tool-body .card,.page-wrap .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+.section-title{font-family:var(--display);font-size:15px;font-weight:600;margin-bottom:14px}
+.tool-body label{display:block;font-size:13px;font-weight:600;margin:0 0 6px}
+.tool-body input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]):not([type=file]),.tool-body select,.tool-body textarea{width:100%;box-sizing:border-box;padding:10px 12px;margin-bottom:14px;border:1px solid var(--gray-200);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:14px}
+.tool-body input:focus,.tool-body select:focus,.tool-body textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.tool-body .row>div{flex:1 1 150px;min-width:0}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-ink);color:#fff}
+.btn-secondary{background:#fff}
+body>.seo-wrap{margin:32px auto 0;padding:34px 24px 40px}
+@media(max-width:760px){.tool-body{grid-template-columns:minmax(0,1fr)!important}.tool-hero h1{font-size:27px}}
+#preview{overflow-x:auto}
+@media print{
+  html,body{background:#fff;height:auto!important;min-height:0!important;overflow:visible!important}
+  .tool-body>div{position:static!important}
+  body>.page-wrap:has(.related-tools){display:none!important}
+  #preview{min-height:0!important;break-inside:auto}
+  .tool-body>div>div:first-child:not(#preview){display:none!important}
+  #preview,#pdf-preview{overflow:visible;border:0!important}
+  .page-nav,.tool-hero,.seo-wrap,.related-tools,footer{display:none!important}
+}

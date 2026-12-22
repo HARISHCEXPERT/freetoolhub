@@ -6,9 +6,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Free Invoice Generator — FreeToolHub</title>
 <meta name="description" content="Create professional GST invoices free online. No signup needed. Download as PDF.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://freetoolhub.app/tools/invoice-generator">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Invoice Generator">
+<meta property="og:description" content="Create professional GST invoices free online. No signup needed. Download as PDF.">
+<meta property="og:url" content="https://freetoolhub.app/tools/invoice-generator">
+<meta property="og:site_name" content="FreeToolHub">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/standalone.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231b1a17'/><polygon points='50,8 82,26 82,62 50,80 18,62 18,26' fill='none' stroke='%23ec5a13' stroke-width='5'/><polygon points='50,24 68,34 68,54 50,64 32,54 32,34' fill='%23ec5a13'/><text x='50' y='56' font-size='22' text-anchor='middle' fill='white' font-family='system-ui' font-weight='700'>FT</text></svg>" />
 <style>
   #preview { background: white; border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 32px; font-size: 13px; }
   #preview .inv-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; }
@@ -31,16 +41,27 @@
   .add-row-btn { font-size: 13px; color: var(--indigo); background: none; border: none; cursor: pointer; font-weight: 600; font-family: 'Inter', sans-serif; padding: 4px 0; }
 </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Invoice Generator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "description": "Free online invoice generator for India. Create professional GST invoices, download as PDF. Perfect for freelancers and small businesses.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the invoice generator free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, completely free for freelancers and small businesses. No signup, no watermarks, unlimited invoices."}}, {"@type": "Question", "name": "How do I download the invoice as PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Click the Print/Download PDF button. In the print dialog, select \"Save as PDF\" as the destination. Set margins to minimum for best results."}}, {"@type": "Question", "name": "Does it support GST?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The invoice generator supports all GST rates (5%, 12%, 18%, 28%) and shows CGST + SGST breakdown for intra-state transactions."}}, {"@type": "Question", "name": "Is my invoice data stored?", "acceptedAnswer": {"@type": "Answer", "text": "No. All invoice data stays in your browser and is never sent to any server. Download the PDF to save your invoice permanently."}}, {"@type": "Question", "name": "Can I customize the invoice?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can add your company name, logo, address, GSTIN, client details, line items, and custom notes."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the invoice generator free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, completely free for freelancers and small businesses. No signup, no watermarks, unlimited invoices."}}, {"@type": "Question", "name": "How do I download the invoice as PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Click the Print/Download PDF button. In the print dialog, select \"Save as PDF\" as the destination. Set margins to minimum for best results."}}, {"@type": "Question", "name": "Does it support GST?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The invoice generator supports the current GST rates (5%, 18%, 40%) and shows CGST + SGST breakdown for intra-state transactions."}}, {"@type": "Question", "name": "Is my invoice data stored?", "acceptedAnswer": {"@type": "Answer", "text": "No. All invoice data stays in your browser and is never sent to any server. Download the PDF to save your invoice permanently."}}, {"@type": "Question", "name": "Can I customize the invoice?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can add your company name, logo, address, GSTIN, client details, line items, and custom notes."}}]}</script>
 </head>
 <body>
 
-<nav>
-  <a href="/" class="logo">
-    <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div>
-    <span class="logo-text">Free<span>Tool</span>Hub</span>
+<nav class="page-nav">
+  <a href="/" class="page-nav-brand">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28">
+      <rect width="100" height="100" rx="18" fill="#1b1a17"/>
+      <polygon points="50,8 82,26 82,62 50,80 18,62 18,26" fill="none" stroke="#ec5a13" stroke-width="5"/>
+      <polygon points="50,24 68,34 68,54 50,64 32,54 32,34" fill="#ec5a13"/>
+      <text x="50" y="56" font-size="22" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700">FT</text>
+    </svg>
+    FreeToolHub
   </a>
-  <a href="/" class="nav-back">← Back to all tools</a>
+  <div class="page-nav-links">
+    <a href="/">All Tools</a>
+    <a href="/blog">Guides</a>
+    <a href="/about">About</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms</a>
+  </div>
 </nav>
 
 <div class="tool-hero">
@@ -86,7 +107,7 @@
             <td><input type="text" placeholder="Service or Product" oninput="updateInvoice()"></td>
             <td><input type="number" value="1" min="1" style="width:60px;" oninput="updateInvoice()"></td>
             <td><input type="number" value="0" min="0" oninput="updateInvoice()"></td>
-            <td><select oninput="updateInvoice()"><option>0</option><option>5</option><option selected>18</option><option>28</option></select></td>
+            <td><select oninput="updateInvoice()"><option>0</option><option>5</option><option selected>18</option><option>40</option></select></td>
           </tr>
         </tbody>
       </table>
@@ -151,7 +172,7 @@ function addRow() {
     <td><input type="text" placeholder="Item description" oninput="updateInvoice()"></td>
     <td><input type="number" value="1" min="1" style="width:60px;" oninput="updateInvoice()"></td>
     <td><input type="number" value="0" min="0" oninput="updateInvoice()"></td>
-    <td><select oninput="updateInvoice()"><option>0</option><option>5</option><option selected>18</option><option>28</option></select></td>
+    <td><select oninput="updateInvoice()"><option>0</option><option>5</option><option selected>18</option><option>40</option></select></td>
   `;
   tbody.appendChild(row);
 }
@@ -201,29 +222,30 @@ updateInvoice();
 <style>
 @media print {
   nav, .tool-hero, .tool-body > div:first-child, .btn { display: none !important; }
+  .tool-body { display: block !important; }
   #preview { border: none; position: static; }
 }
 </style>
   <!-- Static SEO content for crawlers -->
-  <section id="tool-seo" class="seo-wrap" hidden>
+  <section id="tool-seo" class="seo-wrap">
     <div class="seo-block">
       <h2>About Invoice Generator</h2>
-      <p>The <strong>Invoice Generator</strong> is a free online tool that helps you free online invoice generator for india. create professional gst invoices, download as pdf. perfect for freelancers and small businesses. Everything runs locally in your browser — fast, private, and no data is ever sent to any server.</p>
+      <p>The <strong>Invoice Generator</strong> makes a GST invoice with your business details, client, items, CGST and SGST, and a live preview. Everything runs locally in your browser — fast, private, and no data is ever sent to any server.</p>
       <p>Whether you are a professional, student, or everyday user, Invoice Generator gives you instant results with no installation, no account, and no limits.</p>
     </div>
     <div class="seo-block">
       <h2>How to use Invoice Generator</h2>
       <ol>
-        <li>Enter your details or upload your file in the tool above.</li>
-        <li>Click the action button to process your input.</li>
-        <li>Copy, download, or use the result directly.</li>
+        <li>Fill in your business and client details.</li>
+        <li>Add each item with quantity, rate and GST %.</li>
+        <li>Click the download button and choose Save as PDF in the print window.</li>
       </ol>
     </div>
     <div class="seo-block faq">
       <h2>Frequently asked questions</h2>
         <details><summary>Is the invoice generator free?</summary><p>Yes, completely free for freelancers and small businesses. No signup, no watermarks, unlimited invoices.</p></details>
         <details><summary>How do I download the invoice as PDF?</summary><p>Click the Print/Download PDF button. In the print dialog, select "Save as PDF" as the destination. Set margins to minimum for best results.</p></details>
-        <details><summary>Does it support GST?</summary><p>Yes. The invoice generator supports all GST rates (5%, 12%, 18%, 28%) and shows CGST + SGST breakdown for intra-state transactions.</p></details>
+        <details><summary>Does it support GST?</summary><p>Yes. The invoice generator supports the current GST rates (5%, 18%, 40%) and shows CGST + SGST breakdown for intra-state transactions.</p></details>
         <details><summary>Is my invoice data stored?</summary><p>No. All invoice data stays in your browser and is never sent to any server. Download the PDF to save your invoice permanently.</p></details>
         <details><summary>Can I customize the invoice?</summary><p>Yes. You can add your company name, logo, address, GSTIN, client details, line items, and custom notes.</p></details>
     </div>

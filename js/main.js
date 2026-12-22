@@ -887,7 +887,7 @@ T('finance', 'simple-interest', 'Simple Interest', 'Flat interest on a principal
 }));
 T('finance', 'gst', 'GST Calculator', 'Add or remove GST.', root => calcTool(root, {
   button: 'Calculate', auto: true,
-  fields: [{ id: 'amt', label: 'Amount (₹)', value: 1000 }, { id: 'rate', label: 'GST %', type: 'select', options: ['5', '12', '18', '28', '3', '0.25'] }, { id: 'mode', label: 'Mode', type: 'select', options: [['add', 'Add GST (exclusive)'], ['rem', 'Remove GST (inclusive)']] }],
+  fields: [{ id: 'amt', label: 'Amount (₹)', value: 1000 }, { id: 'rate', label: 'GST %', type: 'select', options: ['5', '18', '40', '3', '0.25', ['12', '12 (before 22 Sep 2025)'], ['28', '28 (before 22 Sep 2025)']] }, { id: 'mode', label: 'Mode', type: 'select', options: [['add', 'Add GST (exclusive)'], ['rem', 'Remove GST (inclusive)']] }],
   compute: v => { const a = num(v.amt), r = num(v.rate); if (v.mode === 'add') { const g = a * r / 100; return bigResult(stat(money(a), 'Base', false), stat(money(g), `GST ${r}%`, true), stat(money(a + g), 'Total')); } const base = a / (1 + r / 100); return bigResult(stat(money(base), 'Base', false), stat(money(a - base), `GST ${r}%`, true), stat(money(a), 'Total (incl.)')); },
 }));
 T('finance', 'discount', 'Discount Calculator', 'Final price after discount.', root => calcTool(root, {
@@ -1079,14 +1079,15 @@ T('student', 'poly-solver', 'Polynomial Equation Solver', 'Solve quadratic, cubi
     const disc = q*q/4 + p*p*p/27;
     const cbrt = (x) => x < 0 ? -Math.pow(-x, 1/3) : Math.pow(x, 1/3);
     const shift = b/3;
-    if (disc > 1e-10) {
+    const tol = 1e-12 * Math.max(q*q/4, Math.abs(p*p*p/27));
+    if (disc > tol) {
       const u = cbrt(-q/2 + Math.sqrt(disc));
       const v = cbrt(-q/2 - Math.sqrt(disc));
       const r1 = u + v - shift;
       const re = -(u+v)/2 - shift, im = (u-v)*Math.sqrt(3)/2;
       return [{ re: r1, im: 0 }, { re, im }, { re, im: -im }];
     }
-    if (Math.abs(disc) <= 1e-10) {
+    if (Math.abs(disc) <= tol) {
       const u = cbrt(-q/2);
       return [{ re: 2*u - shift, im: 0 }, { re: -u - shift, im: 0 }, { re: -u - shift, im: 0 }];
     }
@@ -1096,28 +1097,34 @@ T('student', 'poly-solver', 'Polynomial Equation Solver', 'Solve quadratic, cubi
   }
 
   function solveQuartic(a, b, c, d, e) {
-    // Companion matrix eigenvalue approach via numerical method (Newton's + deflation)
-    // Using Ferrari's method
+    // Ferrari's method on the depressed quartic t⁴ + pt² + qt + r = 0, with x = t - b/4
     b/=a; c/=a; d/=a; e/=a;
-    // Substitute x = t - b/4
     const s = b/4;
     const p = c - 6*s*s;
-    const q = d + 2*s*(2*s*s - c);  // fixed sign
-    const r2 = e - s*(d - s*(c - s*(b - 3*s)));  // constant term after shift
-    // Resolvent cubic: 8m³ + 8pm² + (2p²-8r)m - q² = 0
-    const roots3 = solveCubic(8, 8*p, 2*p*p - 8*r2, -q*q);
-    let m = roots3.find(r => Math.abs(r.im) < 1e-6)?.re ?? roots3[0].re;
-    if (m < 0) m = 0;
-    const sqrtM = Math.sqrt(Math.abs(m));
+    const q = d - 2*s*c + 8*s*s*s;
+    const r = e - s*d + s*s*c - 3*s*s*s*s;
+    const scale = Math.max(1, Math.abs(p), Math.abs(q), Math.abs(r));
     const quads = [];
-    if (sqrtM < 1e-9) {
-      quads.push([1, 0, p/2 + m - Math.sqrt(Math.max(0,(p/2+m)**2 - r2))]);
-      quads.push([1, 0, p/2 + m + Math.sqrt(Math.max(0,(p/2+m)**2 - r2))]);
+    if (Math.abs(q) < 1e-12 * scale) {
+      // biquadratic: u² + pu + r = 0 with u = t²
+      const disc = p*p - 4*r;
+      if (disc >= 0) {
+        const k = Math.sqrt(disc);
+        quads.push([1, 0, (p + k)/2], [1, 0, (p - k)/2]);
+      } else {
+        const g = Math.sqrt(r), h = Math.sqrt(2*g - p); // r > 0 here because p² < 4r
+        quads.push([1, h, g], [1, -h, g]);
+      }
     } else {
-      quads.push([1,  2*sqrtM, m + p/2 - q/(4*sqrtM)]);
-      quads.push([1, -2*sqrtM, m + p/2 + q/(4*sqrtM)]);
+      // resolvent cubic z³ + 2pz² + (p² - 4r)z - q² = 0 always has a positive real root
+      const f = z => ((z + 2*p)*z + p*p - 4*r)*z - q*q;
+      const df = z => (3*z + 4*p)*z + p*p - 4*r;
+      let z = Math.max(...solveCubic(1, 2*p, p*p - 4*r, -q*q).filter(k => Math.abs(k.im) < 1e-9).map(k => k.re));
+      for (let i = 0; i < 4; i++) { const g = df(z); if (!g) break; const n = z - f(z)/g; if (!(n > 0)) break; z = n; }
+      const h = Math.sqrt(z);
+      quads.push([1, h, (p + z - q/h)/2], [1, -h, (p + z + q/h)/2]);
     }
-    return quads.flatMap(([qa, qb, qc]) => solveQuad(qa, qb, qc)).map(r => ({ re: r.re - s, im: r.im }));
+    return quads.flatMap(k => solveQuad(...k)).map(k => ({ re: k.re - s, im: k.im }));
   }
 
   function render() {
@@ -1133,7 +1140,7 @@ T('student', 'poly-solver', 'Polynomial Equation Solver', 'Solve quadratic, cubi
 
     const eqn = coeffs.map((c, i) => {
       const exp = deg - i;
-      const term = exp > 1 ? `${c}x${superscripts[deg][i]}` : exp === 1 ? `${c}x` : `${c}`;
+      const term = exp >= 1 ? `${c === 1 ? '' : c === -1 ? '-' : c}${superscripts[deg][i]}` : `${c}`;
       return (i === 0 ? '' : (c >= 0 ? ' + ' : ' ')) + term;
     }).join('').replace(/\+ -/g,'- ') + ' = 0';
 
@@ -1182,27 +1189,28 @@ T('student', 'linear-system', 'Linear System Solver', 'Solve systems of linear e
   }
 
   function gaussianElim(M, n) {
-    // Forward elimination with partial pivoting
+    // Forward elimination with partial pivoting; `rank` counts the pivots found
+    let rank = 0;
     for (let col = 0; col < n; col++) {
-      let maxRow = col;
-      for (let row = col+1; row < n; row++) if (Math.abs(M[row][col]) > Math.abs(M[maxRow][col])) maxRow = row;
-      [M[col], M[maxRow]] = [M[maxRow], M[col]];
-      if (Math.abs(M[col][col]) < 1e-12) continue;
-      for (let row = col+1; row < n; row++) {
-        const factor = M[row][col] / M[col][col];
-        for (let k = col; k <= n; k++) M[row][k] -= factor * M[col][k];
+      let maxRow = rank;
+      for (let row = rank+1; row < n; row++) if (Math.abs(M[row][col]) > Math.abs(M[maxRow][col])) maxRow = row;
+      if (rank >= n || Math.abs(M[maxRow][col]) < 1e-10) continue;
+      [M[rank], M[maxRow]] = [M[maxRow], M[rank]];
+      for (let row = rank+1; row < n; row++) {
+        const factor = M[row][col] / M[rank][col];
+        for (let k = col; k <= n; k++) M[row][k] -= factor * M[rank][k];
       }
+      rank++;
+    }
+    if (rank < n) {
+      for (let row = rank; row < n; row++) if (Math.abs(M[row][n]) > 1e-9) throw new Error('No solution: the equations contradict each other.');
+      throw new Error('Infinitely many solutions: at least one equation is a combination of the others.');
     }
     // Back substitution
     const x = new Array(n).fill(0);
     for (let i = n-1; i >= 0; i--) {
-      if (Math.abs(M[i][i]) < 1e-12) {
-        if (Math.abs(M[i][n]) > 1e-9) throw new Error('No solution (inconsistent system)');
-        x[i] = 0; // free variable
-        continue;
-      }
       x[i] = M[i][n];
-      for (let j = i+1; j < n; j++) x[i] -= M[i][j] * x[j];
+      for (let k = i+1; k < n; k++) x[i] -= M[i][k] * x[k];
       x[i] /= M[i][i];
     }
     return x;
@@ -3031,7 +3039,7 @@ T('pdf', 'pdf-metadata', 'PDF Metadata Viewer', 'View page count, title, author 
     out.innerHTML = '<div class="status muted">Reading…</div>';
     try {
       const { PDFDocument } = await import('https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/+esm');
-      const doc = await PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+      const doc = await PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true, updateMetadata: false });
       const rows = [
         ['File name', file.name],
         ['File size', (file.size/1024).toFixed(1) + ' KB (' + (file.size/1024/1024).toFixed(2) + ' MB)'],
