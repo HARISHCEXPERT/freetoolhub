@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="google-adsense-account" content="ca-pub-7375517399950697">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reorder Point Calculator: when to reorder and how much | FreeToolHub</title>
+<meta name="description" content="Free reorder point calculator with safety stock. Enter daily sales and supplier lead time to see when to reorder and how many units to buy, with the formula explained.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://freetoolhub.app/tools/reorder-point-calculator">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Reorder Point Calculator: when to reorder and how much">
+<meta property="og:description" content="Free reorder point calculator with safety stock. Enter daily sales and supplier lead time to see when to reorder and how many units to buy, with the formula explained.">
+<meta property="og:url" content="https://freetoolhub.app/tools/reorder-point-calculator">
+<meta property="og:site_name" content="FreeToolHub">
+<meta property="og:image" content="https://freetoolhub.app/img/templates/reorder-planner-board.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231b1a17'/><polygon points='50,8 82,26 82,62 50,80 18,62 18,26' fill='none' stroke='%23ec5a13' stroke-width='5'/><polygon points='50,24 68,34 68,54 50,64 32,54 32,34' fill='%23ec5a13'/><text x='50' y='56' font-size='22' text-anchor='middle' fill='white' font-family='system-ui' font-weight='700'>FT</text></svg>">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://freetoolhub.app/"}, {"@type": "ListItem", "position": 2, "name": "Reorder Point Calculator", "item": "https://freetoolhub.app/tools/reorder-point-calculator"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Reorder Point Calculator", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "description": "Free reorder point calculator with safety stock. Enter daily sales and supplier lead time to see when to reorder and how many units to buy, with the formula explained.", "url": "https://freetoolhub.app/tools/reorder-point-calculator", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a reorder point?", "acceptedAnswer": {"@type": "Answer", "text": "It is the stock level at which you should place the next order. It covers what you will sell while you wait for delivery, plus a buffer (safety stock) for busy days and late suppliers."}}, {"@type": "Question", "name": "What is the reorder point formula?", "acceptedAnswer": {"@type": "Answer", "text": "Reorder point = (average daily sales × average lead time in days) + safety stock."}}, {"@type": "Question", "name": "Should I count stock that is already on order?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Compare the reorder point with stock on hand plus stock on order. If you only look at the shelf, you can order the same goods twice."}}, {"@type": "Question", "name": "How often should I recalculate it?", "acceptedAnswer": {"@type": "Answer", "text": "Monthly is enough for steady items. Recalculate straight away when sales jump, a season starts, or a supplier becomes slower."}}, {"@type": "Question", "name": "Is my data uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The calculation runs in your browser and nothing you type is sent to a server."}}]}</script>
+<style>
+.page-wrap{max-width:740px;margin:0 auto;padding:40px 24px 72px}
+h1{font-family:var(--display);font-size:32px;font-weight:700;letter-spacing:-.03em;line-height:1.15;margin:0 0 12px}
+h2{font-family:var(--display);font-size:20px;font-weight:600;margin:36px 0 10px;letter-spacing:-.01em}
+p,li{font-size:16px;line-height:1.75;color:var(--ink)}
+p{margin:0 0 14px} ol,ul{padding-left:22px;margin:0 0 14px} li{margin-bottom:6px}
+.meta{font-size:13px;color:var(--muted);margin-bottom:28px}
+.note{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:14px 16px;margin:20px 0}
+.note p{margin:0;font-size:14.5px}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--panel);font-weight:600}
+.cta{display:inline-block;margin:6px 0 4px;padding:10px 18px;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none}
+.postlist a{display:block;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:12px;text-decoration:none;color:var(--ink)}
+.postlist a:hover{border-color:var(--accent)}
+.postlist strong{display:block;font-family:var(--display);font-size:17px;margin-bottom:4px}
+.postlist span{font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:24px;text-align:center;font-size:12px;color:var(--muted)}
+footer a{color:var(--muted);margin:0 10px}
+
+.calc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600}
+.f small{font-weight:400;color:var(--muted);font-size:12.5px;line-height:1.4}
+.f input{width:100%;padding:11px 12px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel-2)}
+.f input:focus{outline:none;border-color:var(--accent);box-shadow:var(--shadow-glow)}
+.out{margin-top:20px;border-top:1px solid var(--line);padding-top:18px}
+.verdict{font-family:var(--display);font-size:21px;font-weight:700;line-height:1.3;margin:0 0 14px}
+.verdict.now{color:var(--err)} .verdict.ok{color:var(--ok)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stats div{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:12px}
+.stats b{display:block;font-family:var(--display);font-size:24px} .stats span{font-size:12.5px;color:var(--muted)}
+.work{font-size:14px;color:var(--muted);margin:14px 0 0;line-height:1.6}
+.product{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:22px;margin:16px 0}
+.product img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block}
+.product h3{font-family:var(--display);font-size:19px;margin:16px 0 8px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.fine{font-size:13px;color:var(--muted);margin:8px 0 0}
+details{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px 16px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:600} details p{margin:10px 0 0}
+@media(max-width:560px){.calc{padding:16px}.grid{gap:14px 12px}.f{justify-content:space-between}.f span{font-size:13.5px;line-height:1.3}.f small{font-size:11.5px;min-height:3.9em}.stats{grid-template-columns:1fr 1fr}.stats div:first-child{grid-column:1/-1}h1{font-size:27px}}
+</style>
+</head>
+<body>
+<nav class="page-nav">
+  <a href="/" class="page-nav-brand">FreeToolHub</a>
+  <div class="page-nav-links"><a href="/">All Tools</a><a href="/blog">Guides</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+</nav>
+<main class="page-wrap">
+<h1>Reorder Point Calculator</h1>
+<p>Find the stock level at which you should place your next order, and how many units to buy. Results update as you type.</p>
+
+<form class="calc" id="calc" onsubmit="return false">
+<div class="grid">
+<label class="f" for="avg"><span>Average daily sales</span><input id="avg" type="number" inputmode="decimal" min="0" step="any" value="4"><small>Units sold in the last 90 days ÷ 90</small></label>
+<label class="f" for="lead"><span>Usual lead time (days)</span><input id="lead" type="number" inputmode="decimal" min="0" step="any" value="10"><small>From placing the order to goods on your shelf</small></label>
+<label class="f" for="max"><span>Busiest-day sales</span><input id="max" type="number" inputmode="decimal" min="0" step="any" value="7"><small>Units sold on a very good day</small></label>
+<label class="f" for="maxlead"><span>Worst lead time (days)</span><input id="maxlead" type="number" inputmode="decimal" min="0" step="any" value="14"><small>The slowest delivery you have had</small></label>
+<label class="f" for="hand"><span>Stock on hand</span><input id="hand" type="number" inputmode="decimal" min="0" step="any" value="60"><small>Units you can sell today</small></label>
+<label class="f" for="order"><span>Already on order</span><input id="order" type="number" inputmode="decimal" min="0" step="any" value="24"><small>Units ordered but not yet received</small></label>
+<label class="f" for="cover"><span>Days of stock to buy</span><input id="cover" type="number" inputmode="decimal" min="0" step="any" value="30"><small>Extra days the order should last</small></label>
+<label class="f" for="pack"><span>Case size</span><input id="pack" type="number" inputmode="decimal" min="1" step="any" value="12"><small>Order is rounded up to full cases. Use 1 for single units</small></label>
+</div>
+<div class="out" aria-live="polite">
+<p class="verdict" id="verdict"></p>
+<div class="stats"><div><b id="rop">-</b><span>Reorder point (units)</span></div><div><b id="ss">-</b><span>Safety stock (units)</span></div><div><b id="qty">-</b><span>Order quantity (units)</span></div></div>
+<p class="work" id="work"></p>
+</div>
+</form>
+
+<h2>The reorder point formula</h2>
+<div class="note"><p><strong>Reorder point = (average daily sales &times; lead time) + safety stock</strong></p></div>
+<p>The first part is what you expect to sell while you wait for the delivery. Safety stock is the buffer for when sales are higher or the supplier is later than usual.</p>
+<p>This calculator uses the common max-minus-average method for the buffer:</p>
+<p><strong>Safety stock = (busiest-day sales &times; worst lead time) &minus; (average daily sales &times; usual lead time)</strong></p>
+
+<h2>Worked example</h2>
+<p>A shop sells 4 mugs a day. The supplier usually takes 10 days, but once took 14. The busiest day was 7 mugs.</p>
+<ol>
+<li>Sales during a normal lead time: 4 &times; 10 = 40.</li>
+<li>Safety stock: (7 &times; 14) &minus; 40 = 58.</li>
+<li>Reorder point: 40 + 58 = <strong>98 mugs</strong>.</li>
+<li>Stock position: 60 on the shelf + 24 on order = 84. That is below 98, so it is time to order.</li>
+<li>Quantity: 98 + 30 days &times; 4 &minus; 84 = 134, rounded up to cases of 12 = <strong>144 mugs</strong>.</li>
+</ol>
+
+<h2>Is the buffer too big?</h2>
+<p>The max-minus-average method plans for your busiest day happening every day during your slowest delivery. That is safe, but it can tie up cash. Use it for items you must never run out of.</p>
+<p>For other items, a statistical buffer is usually smaller: <strong>Z &times; standard deviation of daily sales &times; &radic;lead time</strong>. For a 95% service level Z is about 1.645. If the mugs' daily sales have a standard deviation of 2, that gives 1.645 &times; 2 &times; &radic;10 = 10.4, so 11 mugs instead of 58. It covers uneven sales but not late suppliers, so add some extra if yours are unreliable.</p>
+
+<h2>Mistakes that cause stock-outs</h2>
+<ul>
+<li><strong>Counting days with no stock as slow days.</strong> If an item was sold out for 20 of the last 90 days, divide by 70, not 90. Otherwise your best sellers look slow.</li>
+<li><strong>Forgetting open orders.</strong> Always compare the reorder point with stock on hand plus stock on order.</li>
+<li><strong>Using the lead time the supplier quotes.</strong> Use the one you actually get, including the time to unpack.</li>
+<li><strong>Setting it once.</strong> Last summer's reorder point is wrong in December.</li>
+</ul>
+
+<h2 id="template">Need this for every item you stock?</h2>
+<p>The calculator above handles one item at a time. This spreadsheet does it for up to 200 items at once, from your own sales.</p>
+<div class="product">
+<img src="../img/templates/reorder-planner-board.webp" width="1200" height="900" loading="lazy" alt="Reorder Board in the Inventory Reorder and PO Planner spreadsheet, with items marked reorder now, order soon or OK">
+<h3>Inventory Reorder &amp; PO Planner (Excel + Google Sheets)</h3>
+<ul>
+<li>Marks every item Reorder now, Order soon or OK, with an order-by date</li>
+<li>Suggests quantities rounded to your minimum order and case size</li>
+<li>Safety stock from each item's own sales swings and your service level</li>
+<li>Leaves out-of-stock days out of the average</li>
+<li>Tracks purchase orders and checks whether you can afford this week's</li>
+</ul>
+<div class="shots"><img src="../img/templates/reorder-planner-cash-check.webp" width="1200" height="900" loading="lazy" alt="Cash Check tab comparing available cash with planned orders"><img src="../img/templates/reorder-planner-po-tracker.webp" width="1200" height="900" loading="lazy" alt="Purchase order tracker tab showing open, received and late orders"></div>
+<p style="margin-top:18px"><a class="cta" href="https://prohackerharish.gumroad.com/l/jfbtll?utm_source=freetoolhub&amp;utm_medium=tool&amp;utm_campaign=reorder-point" target="_blank" rel="noopener">Get the planner, $12.99</a></p>
+<p class="fine">One .xlsx file, sold through Gumroad. Works in Excel 2010 or newer and in Google Sheets, with no macros. Made by Awakio Labs, who also run FreeToolHub, with the help of AI tools.</p>
+</div>
+
+<h2>Questions</h2>
+<details><summary>What is a reorder point?</summary><p>It is the stock level at which you should place the next order. It covers what you will sell while you wait for delivery, plus a buffer (safety stock) for busy days and late suppliers.</p></details><details><summary>What is the reorder point formula?</summary><p>Reorder point = (average daily sales × average lead time in days) + safety stock.</p></details><details><summary>Should I count stock that is already on order?</summary><p>Yes. Compare the reorder point with stock on hand plus stock on order. If you only look at the shelf, you can order the same goods twice.</p></details><details><summary>How often should I recalculate it?</summary><p>Monthly is enough for steady items. Recalculate straight away when sales jump, a season starts, or a supplier becomes slower.</p></details><details><summary>Is my data uploaded?</summary><p>No. The calculation runs in your browser and nothing you type is sent to a server.</p></details>
+<p style="margin-top:22px">Related: <a href="/tools/margin">Margin Calculator</a>, <a href="/tools/breakeven">Break-even Calculator</a>, <a href="/tools/invoice-generator">Invoice Generator</a>.</p>
+</main>
+<footer><a href="/">All tools</a><a href="/blog">Guides</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></footer>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var ids=['avg','lead','max','maxlead','hand','order','cover','pack'];
+  var up=function(x){return Math.ceil(x-1e-9)};
+  var n=function(x){return x.toLocaleString('en-US',{maximumFractionDigits:1})};
+  function fail(m){$('verdict').className='verdict';$('verdict').textContent=m;['rop','ss','qty'].forEach(function(i){$(i).textContent='-'});$('work').textContent=''}
+  function run(){
+    var v={},bad=false;
+    ids.forEach(function(i){var s=$(i).value;v[i]=parseFloat(s);if(s===''||!isFinite(v[i])||v[i]<0)bad=true});
+    if(bad)return fail('Fill in every box with zero or a positive number.');
+    if(v.avg===0)return fail('Enter average daily sales above zero.');
+    if(v.pack<1)return fail('Case size must be 1 or more.');
+    if(v.max<v.avg)return fail('Busiest-day sales should be at least the average.');
+    if(v.maxlead<v.lead)return fail('Worst lead time should be at least the usual one.');
+    var demand=v.avg*v.lead, ss=up(v.max*v.maxlead-demand), rop=up(demand+ss), pos=v.hand+v.order;
+    var due=pos<=rop, need=rop+v.cover*v.avg-pos, qty=due?up(Math.max(need,0)/v.pack)*v.pack:0;
+    $('rop').textContent=n(rop);$('ss').textContent=n(ss);$('qty').textContent=n(qty);
+    var el=$('verdict');
+    if(due){el.className='verdict now';el.textContent=qty>0?'Order now: '+n(qty)+' units':'You are at the reorder point'}
+    else{var d=Math.floor((pos-rop)/v.avg);el.className='verdict ok';el.textContent=d<1?'No order needed today, check again tomorrow':'No order needed yet. Order in about '+n(d)+(d===1?' day':' days')}
+    $('work').textContent='You have '+n(v.hand)+' on hand + '+n(v.order)+' on order = '+n(pos)+'. Expected sales during lead time: '+n(v.avg)+' × '+n(v.lead)+' = '+n(demand)+'. Reorder point: '+n(demand)+' + '+n(ss)+' = '+n(rop)+'.';
+  }
+  $('calc').addEventListener('input',run);run();
+})();
+</script>
+</body>
+</html>
