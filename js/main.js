@@ -337,6 +337,7 @@ const CATS = [
   { id: 'text',     name: 'Text',       ic: '¶' },
   { id: 'everyday', name: 'Everyday',   ic: '◎' },
   { id: 'finance',  name: 'Finance',    ic: '₹' },
+  { id: 'business', name: 'Small Business & US Tax', ic: '$' },
   { id: 'student',  name: 'Student',    ic: '✎' },
   { id: 'seo',      name: 'SEO & Web',  ic: '⌁' },
   { id: 'image',    name: 'Image',      ic: '▣' },
@@ -854,6 +855,11 @@ T('everyday', 'pomodoro', 'Pomodoro Timer', 'Focus & break cycles.', root => {
 });
 
 /* ---------------- FINANCE ---------------- */
+// Standalone pages in /tools. Listed here so they appear on the homepage; they do not load main.js.
+T('business', 'self-employment-tax-calculator', 'Self-Employment Tax Calculator', '2026 US SE tax, income tax and quarterly payment.', () => {});
+T('business', 'mileage-deduction-calculator', 'Mileage Deduction Calculator', '2026 IRS rates: 72.5¢ to June, 76¢ from July.', () => {});
+T('business', 'rental-property-calculator', 'Rental Property Calculator', 'Cash flow, depreciation and taxable income for US landlords.', () => {});
+T('business', 'reorder-point-calculator', 'Reorder Point Calculator', 'When to reorder stock, how much, and safety stock.', () => {});
 T('finance', 'emi', 'EMI Calculator', 'Loan equated monthly installment.', root => calcTool(root, {
   button: 'Calculate EMI', auto: true,
   fields: [{ id: 'p', label: 'Loan amount (₹)', value: 1000000 }, { id: 'r', label: 'Interest rate (% p.a.)', value: 9, step: '0.1' }, { id: 'n', label: 'Tenure (months)', value: 120 }],

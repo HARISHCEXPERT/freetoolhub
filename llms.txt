@@ -62,6 +62,9 @@ FreeToolHub is a static website built in vanilla JavaScript. Tool processing hap
 - [CAGR Calculator](https://freetoolhub.app/tools/cagr)
 - [Break-even Calculator](https://freetoolhub.app/tools/breakeven)
 - [Reorder Point Calculator](https://freetoolhub.app/tools/reorder-point-calculator): Safety stock, reorder point and order quantity from daily sales and lead time.
+- [Self-Employment Tax Calculator 2026](https://freetoolhub.app/tools/self-employment-tax-calculator): Free 2026 self-employment tax calculator for US freelancers. Enter income and expenses to estimate SE tax, federal income tax and what is left to pay by January 15, 2027.
+- [Mileage Deduction Calculator 2026](https://freetoolhub.app/tools/mileage-deduction-calculator): Free 2026 mileage deduction calculator. The IRS business rate is 72.5 cents to June 30 and 76 cents from July 1. See your deduction, tax saved and actual-cost comparison.
+- [Rental Property Tax Calculator 2026](https://freetoolhub.app/tools/rental-property-calculator): Free rental property calculator for US landlords. Work out 2026 depreciation over 27.5 years, cash flow and taxable rental income or loss for Schedule E.
 - [Margin Calculator](https://freetoolhub.app/tools/margin)
 - [Salary Converter](https://freetoolhub.app/tools/salary)
 - [Invoice Generator](https://freetoolhub.app/tools/invoice-generator)
