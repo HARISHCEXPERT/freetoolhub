@@ -962,3 +962,16 @@ pre.code {
   transition: .12s;
 }
 .related-tools-links a:hover { color: var(--accent-ink); background: var(--accent-soft); border-color: var(--accent); }
+
+/* content tables and code samples on tool pages */
+.seo-block table { border-collapse: collapse; margin: 4px 0 14px; font-size: 14px; max-width: 100%; display: block; overflow-x: auto; }
+.seo-block th, .seo-block td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; vertical-align: top; }
+.seo-block th { background: var(--panel); font-weight: 600; }
+.seo-block ul { margin: 0 0 12px; padding-left: 20px; line-height: 1.7; max-width: 700px; font-size: 14.5px; }
+.seo-block ul li { margin-bottom: 6px; }
+.seo-block pre.code { overflow-x: auto; margin: 0 0 12px; max-width: 700px; }
+.seo-block code { font-family: var(--mono); font-size: .92em; }
+.seo-block p a, .seo-block details a { color: var(--accent-ink); text-decoration: underline; }
+
+/* decorative pills overlap the headline and cause sideways scroll on phones */
+@media (max-width: 720px) { #hero-canvas { display: none; } }

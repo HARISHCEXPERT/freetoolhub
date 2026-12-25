@@ -61,6 +61,10 @@ FreeToolHub is a static website built in vanilla JavaScript. Tool processing hap
 - [ROI Calculator](https://freetoolhub.app/tools/roi)
 - [CAGR Calculator](https://freetoolhub.app/tools/cagr)
 - [Break-even Calculator](https://freetoolhub.app/tools/breakeven)
+- [Auto Repair Labor Rate Calculator](https://freetoolhub.app/tools/auto-repair-labor-rate-calculator): Shop labor rate from wages, overhead and billable hours.
+- [Cleaning Service Price Calculator](https://freetoolhub.app/tools/cleaning-price-calculator): Price a cleaning visit from labor, drive time and margin.
+- [Lawn Mowing Price Calculator](https://freetoolhub.app/tools/lawn-mowing-price-calculator): Price per cut from lawn size, mower width and costs.
+- [Vinted, eBay and Depop Profit Calculator](https://freetoolhub.app/tools/reseller-profit-calculator): UK and EU reseller profit after fees, postage and packaging.
 - [Reorder Point Calculator](https://freetoolhub.app/tools/reorder-point-calculator): Safety stock, reorder point and order quantity from daily sales and lead time.
 - [Self-Employment Tax Calculator 2026](https://freetoolhub.app/tools/self-employment-tax-calculator): Free 2026 self-employment tax calculator for US freelancers. Enter income and expenses to estimate SE tax, federal income tax and what is left to pay by January 15, 2027.
 - [Mileage Deduction Calculator 2026](https://freetoolhub.app/tools/mileage-deduction-calculator): Free 2026 mileage deduction calculator. The IRS business rate is 72.5 cents to June 30 and 76 cents from July 1. See your deduction, tax saved and actual-cost comparison.
@@ -86,7 +90,6 @@ FreeToolHub is a static website built in vanilla JavaScript. Tool processing hap
 - [JSON Minifier](https://freetoolhub.app/tools/json-minifier)
 - [JSON Diff](https://freetoolhub.app/tools/json-diff)
 - [JSON → CSV](https://freetoolhub.app/tools/json-to-csv)
-- [JSON → CSV](https://freetoolhub.app/tools/json-to-csv-text)
 - [JSON → XML](https://freetoolhub.app/tools/json-to-xml)
 - [CSV → JSON](https://freetoolhub.app/tools/csv-to-json)
 - [YAML → JSON](https://freetoolhub.app/tools/yaml-to-json)

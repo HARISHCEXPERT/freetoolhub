@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="google-adsense-account" content="ca-pub-7375517399950697">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cleaning Service Price Calculator: What to Charge per Visit</title>
+<meta name="description" content="Work out what to charge for a house or office cleaning visit from labor, drive time, mileage, supplies and your target margin.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://freetoolhub.app/tools/cleaning-price-calculator">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cleaning Service Price Calculator: What to Charge per Visit">
+<meta property="og:description" content="Work out what to charge for a house or office cleaning visit from labor, drive time, mileage, supplies and your target margin.">
+<meta property="og:url" content="https://freetoolhub.app/tools/cleaning-price-calculator">
+<meta property="og:site_name" content="FreeToolHub">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231b1a17'/><polygon points='50,8 82,26 82,62 50,80 18,62 18,26' fill='none' stroke='%23ec5a13' stroke-width='5'/><polygon points='50,24 68,34 68,54 50,64 32,54 32,34' fill='%23ec5a13'/><text x='50' y='56' font-size='22' text-anchor='middle' fill='white' font-family='system-ui' font-weight='700'>FT</text></svg>">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://freetoolhub.app/"}, {"@type": "ListItem", "position": 2, "name": "Cleaning Service Price Calculator", "item": "https://freetoolhub.app/tools/cleaning-price-calculator"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Cleaning Service Price Calculator", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "description": "Work out what to charge for a house or office cleaning visit from labor, drive time, mileage, supplies and your target margin.", "url": "https://freetoolhub.app/tools/cleaning-price-calculator", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<style>
+.page-wrap{max-width:740px;margin:0 auto;padding:40px 24px 72px}
+h1{font-family:var(--display);font-size:32px;font-weight:700;letter-spacing:-.03em;line-height:1.15;margin:0 0 12px}
+h2{font-family:var(--display);font-size:20px;font-weight:600;margin:36px 0 10px;letter-spacing:-.01em}
+p,li{font-size:16px;line-height:1.75;color:var(--ink)}
+p{margin:0 0 14px} ol,ul{padding-left:22px;margin:0 0 14px} li{margin-bottom:6px}
+.meta{font-size:13px;color:var(--muted);margin-bottom:28px}
+.note{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:14px 16px;margin:20px 0}
+.note p{margin:0;font-size:14.5px}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--panel);font-weight:600}
+.cta{display:inline-block;margin:6px 0 4px;padding:10px 18px;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none}
+.postlist a{display:block;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:12px;text-decoration:none;color:var(--ink)}
+.postlist a:hover{border-color:var(--accent)}
+.postlist strong{display:block;font-family:var(--display);font-size:17px;margin-bottom:4px}
+.postlist span{font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:24px;text-align:center;font-size:12px;color:var(--muted)}
+footer a{color:var(--muted);margin:0 10px}
+
+.calc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600}
+.f small{font-weight:400;color:var(--muted);font-size:12.5px;line-height:1.4}
+.f input{width:100%;padding:11px 12px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel-2)}
+.f input:focus{outline:none;border-color:var(--accent);box-shadow:var(--shadow-glow)}
+.out{margin-top:20px;border-top:1px solid var(--line);padding-top:18px}
+.verdict{font-family:var(--display);font-size:21px;font-weight:700;line-height:1.3;margin:0 0 14px}
+.verdict.now{color:var(--err)} .verdict.ok{color:var(--ok)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stats div{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:12px}
+.stats b{display:block;font-family:var(--display);font-size:24px} .stats span{font-size:12.5px;color:var(--muted)}
+.work{font-size:14px;color:var(--muted);margin:14px 0 0;line-height:1.6}
+.product{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:22px;margin:16px 0}
+.product img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block}
+.product h3{font-family:var(--display);font-size:19px;margin:16px 0 8px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.fine{font-size:13px;color:var(--muted);margin:8px 0 0}
+details{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px 16px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:600} details p{margin:10px 0 0}
+@media(max-width:560px){.calc{padding:16px}.grid{gap:14px 12px}.f{justify-content:space-between}.f span{font-size:13.5px;line-height:1.3}.f small{font-size:11.5px;min-height:3.9em}.stats{grid-template-columns:1fr 1fr}.stats div:first-child{grid-column:1/-1}h1{font-size:27px}}
+</style>
+</head>
+<body>
+<nav class="page-nav">
+  <a href="/" class="page-nav-brand">FreeToolHub</a>
+  <div class="page-nav-links"><a href="/">All Tools</a><a href="/blog">Guides</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+</nav>
+<main class="page-wrap">
+<h1>Cleaning Service Price Calculator</h1>
+<p>Find a price per visit that covers labor, driving and supplies and still leaves a margin. Results update as you type.</p>
+
+<form class="calc" id="calc" onsubmit="return false">
+<div class="grid">
+<label class="f" for="crew"><span>Cleaners on the job</span><input id="crew" type="number" inputmode="decimal" min="1" step="any" value="2"><small>Everyone you pay for this visit</small></label>
+<label class="f" for="hrs"><span>Hours on site, each</span><input id="hrs" type="number" inputmode="decimal" min="0" step="any" value="1.5"><small>Time in the house or office</small></label>
+<label class="f" for="drive"><span>Drive time (minutes)</span><input id="drive" type="number" inputmode="decimal" min="0" step="any" value="20"><small>To this client from the last stop</small></label>
+<label class="f" for="wage"><span>Pay per hour ($)</span><input id="wage" type="number" inputmode="decimal" min="0" step="any" value="17"><small>Per cleaner. Include yourself</small></label>
+<label class="f" for="burden"><span>Payroll taxes (%)</span><input id="burden" type="number" inputmode="decimal" min="0" step="any" value="10"><small>Added on top of pay</small></label>
+<label class="f" for="miles"><span>Miles driven</span><input id="miles" type="number" inputmode="decimal" min="0" step="any" value="8"><small>For this visit</small></label>
+<label class="f" for="mile"><span>Car cost per mile ($)</span><input id="mile" type="number" inputmode="decimal" min="0" step="any" value="0.76"><small>Your own figure, or the IRS business rate</small></label>
+<label class="f" for="sup"><span>Supplies ($)</span><input id="sup" type="number" inputmode="decimal" min="0" step="any" value="5"><small>Used on this visit</small></label>
+<label class="f" for="margin"><span>Target margin (%)</span><input id="margin" type="number" inputmode="decimal" min="0" step="any" value="40"><small>Must also cover insurance, ads and office time</small></label>
+<label class="f" for="now"><span>What you charge now ($)</span><input id="now" type="number" inputmode="decimal" min="0" step="any" value="120"><small>Enter 0 if this is a new client</small></label>
+</div>
+<div class="out" aria-live="polite">
+<p class="verdict" id="verdict"></p>
+<div class="stats"><div><b id="price">-</b><span>Price to charge</span></div><div><b id="cost">-</b><span>Your cost per visit</span></div><div><b id="cur">-</b><span>Margin at current price</span></div></div>
+<p class="work" id="work"></p>
+</div>
+</form>
+
+<h2>How the price is worked out</h2>
+<div class="note"><p><strong>Price = (labor + car + supplies) &divide; (1 &minus; target margin)</strong></p></div>
+<p>Labor covers the drive as well as the cleaning, because you pay for both. That is the part most quotes miss.</p>
+<h2>Worked example</h2>
+<ol><li>Two cleaners, 1.5 hours each plus a 20-minute drive: 3.67 paid hours.</li><li>At $17 plus 10% payroll taxes: $68.57 labor.</li><li>8 miles at $0.76 is $6.08, and supplies are $5. Total cost: <strong>$79.65</strong>.</li><li>For a 40% margin, divide by 0.60: <strong>$132.74</strong> per visit.</li></ol>
+<p>At $120 this client brings a 34% margin. Not a loss, but below target.</p>
+<h2>Hourly, flat or by square foot?</h2>
+<ul><li><strong>Hourly</strong> is safe for a first deep clean, when you cannot know how long it will take.</li><li><strong>Flat price</strong> suits regular visits. Clients like knowing the bill, and you gain when the team gets faster.</li><li><strong>By square foot</strong> is common for offices. Time a few real jobs first, then turn your price into a rate.</li></ul>
+<h2>Check your prices again when</h2>
+<ul><li>a visit takes longer than you estimated three times in a row</li><li>you raise wages</li><li>a client moves to a part of town where you have no other stops</li></ul>
+
+<h2 id="template">Which of your clients lose money?</h2>
+<p>The calculator checks one visit. This workbook does it for every client from your visit log.</p>
+<div class="product">
+<h3 style="margin-top:0">Cleaning Business Profit Tracker: Profit Per Client (Excel + Google Sheets)</h3>
+<ul><li>Profit per client after labor, drive time, car and supplies</li><li>A verdict for each client: star, OK, underpriced or losing money</li><li>Suggested price per visit for your target margin</li><li>Estimated hours against actual hours</li><li>Quote calculator for new clients</li></ul>
+<p style="margin-top:18px"><a class="cta" href="https://prohackerharish.gumroad.com/l/yqqngn?utm_source=freetoolhub&amp;utm_medium=tool&amp;utm_campaign=cleaning" target="_blank" rel="noopener">Get it for $9.99</a></p>
+<p class="fine">One .xlsx file with sample data, sold through Gumroad. Works in Excel 2019 or newer, Microsoft 365 and Google Sheets, with no macros. A planning tool, not financial or tax advice. Made by Awakio Labs, who also run FreeToolHub, with the help of AI tools.</p>
+</div>
+
+<h2>Questions</h2>
+<details><summary>What margin should I aim for?</summary><p>There is no single right number. After labor, car and supplies, the margin must still pay for insurance, advertising, software and your office time. Add those up for a month, divide by monthly sales, and aim clearly above that share.</p></details><details><summary>Should I pay myself in the calculation?</summary><p>Yes. Enter the wage you would pay someone else for the work. Otherwise the price falls apart the day you hire.</p></details><details><summary>How do I tell a client the price is going up?</summary><p>Give a few weeks of notice, name the new price and the date, and keep it short. You do not need to show your costs.</p></details>
+<p style="margin-top:22px">Your numbers stay in your browser. Nothing you type is sent to a server.</p>
+<p>Related: <a href="/tools/lawn-mowing-price-calculator">Lawn Mowing Price Calculator</a>, <a href="/tools/mileage-deduction-calculator">Mileage Deduction Calculator</a>, <a href="/tools/self-employment-tax-calculator">Self-Employment Tax Calculator</a>.</p>
+</main>
+<footer><a href="/">All tools</a><a href="/blog">Guides</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function vals(ids){var v={};for(var k=0;k<ids.length;k++){var s=$(ids[k]).value;v[ids[k]]=parseFloat(s);if(s===''||!isFinite(v[ids[k]])||v[ids[k]]<0)return null}return v}
+function m(x,c){return (x<0?'-':'')+(c||'$')+Math.abs(x).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fail(t,o){$('verdict').className='verdict';$('verdict').textContent=t;o.forEach(function(i){$(i).textContent='-'});$('work').textContent=''}
+function run(){var o=['price','cost','cur'],v=vals(['crew','hrs','drive','wage','burden','miles','mile','sup','margin','now']);if(!v)return fail('Fill in every box with zero or a positive number.',o);
+if(v.margin>=100)return fail('Target margin must be below 100%.',o);
+var h=v.crew*(v.hrs+v.drive/60),lab=h*v.wage*(1+v.burden/100),car=v.miles*v.mile,c=lab+car+v.sup,p=c/(1-v.margin/100);
+$('price').textContent=m(p);$('cost').textContent=m(c);$('cur').textContent=v.now?Math.round((v.now-c)/v.now*100)+'%':'-';
+var low=v.now&&v.now<p-0.005;$('verdict').className='verdict '+(low?'now':'ok');
+$('verdict').textContent=!v.now?'Charge about '+m(p)+' per visit':v.now<c?'You lose '+m(c-v.now)+' on every visit':low?'Raise the price by about '+m(p-v.now):'This client meets your target';
+$('work').textContent=h.toFixed(2)+' paid hours: labor '+m(lab)+' + car '+m(car)+' + supplies '+m(v.sup)+' = '+m(c)+'.'}
+$('calc').addEventListener('input',run);run();
+})();
+</script>
+</body>
+</html>

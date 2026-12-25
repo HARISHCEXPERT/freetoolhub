@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="google-adsense-account" content="ca-pub-7375517399950697">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lawn Mowing Price Calculator: Price per Cut by Lawn Size</title>
+<meta name="description" content="Estimate mowing time from lawn size and mower width, then get a price per cut that covers labor, equipment, driving and your margin.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://freetoolhub.app/tools/lawn-mowing-price-calculator">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lawn Mowing Price Calculator: Price per Cut by Lawn Size">
+<meta property="og:description" content="Estimate mowing time from lawn size and mower width, then get a price per cut that covers labor, equipment, driving and your margin.">
+<meta property="og:url" content="https://freetoolhub.app/tools/lawn-mowing-price-calculator">
+<meta property="og:site_name" content="FreeToolHub">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231b1a17'/><polygon points='50,8 82,26 82,62 50,80 18,62 18,26' fill='none' stroke='%23ec5a13' stroke-width='5'/><polygon points='50,24 68,34 68,54 50,64 32,54 32,34' fill='%23ec5a13'/><text x='50' y='56' font-size='22' text-anchor='middle' fill='white' font-family='system-ui' font-weight='700'>FT</text></svg>">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://freetoolhub.app/"}, {"@type": "ListItem", "position": 2, "name": "Lawn Mowing Price Calculator", "item": "https://freetoolhub.app/tools/lawn-mowing-price-calculator"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Lawn Mowing Price Calculator", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "description": "Estimate mowing time from lawn size and mower width, then get a price per cut that covers labor, equipment, driving and your margin.", "url": "https://freetoolhub.app/tools/lawn-mowing-price-calculator", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<style>
+.page-wrap{max-width:740px;margin:0 auto;padding:40px 24px 72px}
+h1{font-family:var(--display);font-size:32px;font-weight:700;letter-spacing:-.03em;line-height:1.15;margin:0 0 12px}
+h2{font-family:var(--display);font-size:20px;font-weight:600;margin:36px 0 10px;letter-spacing:-.01em}
+p,li{font-size:16px;line-height:1.75;color:var(--ink)}
+p{margin:0 0 14px} ol,ul{padding-left:22px;margin:0 0 14px} li{margin-bottom:6px}
+.meta{font-size:13px;color:var(--muted);margin-bottom:28px}
+.note{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:14px 16px;margin:20px 0}
+.note p{margin:0;font-size:14.5px}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--panel);font-weight:600}
+.cta{display:inline-block;margin:6px 0 4px;padding:10px 18px;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none}
+.postlist a{display:block;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:12px;text-decoration:none;color:var(--ink)}
+.postlist a:hover{border-color:var(--accent)}
+.postlist strong{display:block;font-family:var(--display);font-size:17px;margin-bottom:4px}
+.postlist span{font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:24px;text-align:center;font-size:12px;color:var(--muted)}
+footer a{color:var(--muted);margin:0 10px}
+
+.calc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600}
+.f small{font-weight:400;color:var(--muted);font-size:12.5px;line-height:1.4}
+.f input{width:100%;padding:11px 12px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel-2)}
+.f input:focus{outline:none;border-color:var(--accent);box-shadow:var(--shadow-glow)}
+.out{margin-top:20px;border-top:1px solid var(--line);padding-top:18px}
+.verdict{font-family:var(--display);font-size:21px;font-weight:700;line-height:1.3;margin:0 0 14px}
+.verdict.now{color:var(--err)} .verdict.ok{color:var(--ok)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stats div{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:12px}
+.stats b{display:block;font-family:var(--display);font-size:24px} .stats span{font-size:12.5px;color:var(--muted)}
+.work{font-size:14px;color:var(--muted);margin:14px 0 0;line-height:1.6}
+.product{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:22px;margin:16px 0}
+.product img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block}
+.product h3{font-family:var(--display);font-size:19px;margin:16px 0 8px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.fine{font-size:13px;color:var(--muted);margin:8px 0 0}
+details{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px 16px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:600} details p{margin:10px 0 0}
+@media(max-width:560px){.calc{padding:16px}.grid{gap:14px 12px}.f{justify-content:space-between}.f span{font-size:13.5px;line-height:1.3}.f small{font-size:11.5px;min-height:3.9em}.stats{grid-template-columns:1fr 1fr}.stats div:first-child{grid-column:1/-1}h1{font-size:27px}}
+</style>
+</head>
+<body>
+<nav class="page-nav">
+  <a href="/" class="page-nav-brand">FreeToolHub</a>
+  <div class="page-nav-links"><a href="/">All Tools</a><a href="/blog">Guides</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+</nav>
+<main class="page-wrap">
+<h1>Lawn Mowing Price Calculator</h1>
+<p>Enter the lawn size and your mower to estimate the time and a price per cut. Results update as you type.</p>
+
+<form class="calc" id="calc" onsubmit="return false">
+<div class="grid">
+<label class="f" for="area"><span>Mowing area (sq ft)</span><input id="area" type="number" inputmode="decimal" min="0" step="any" value="8000"><small>Grass only, without house and drive</small></label>
+<label class="f" for="deck"><span>Mower deck width (inches)</span><input id="deck" type="number" inputmode="decimal" min="1" step="any" value="48"><small>Cutting width</small></label>
+<label class="f" for="mph"><span>Mowing speed (mph)</span><input id="mph" type="number" inputmode="decimal" min="0.1" step="any" value="4"><small>Walking is about 3</small></label>
+<label class="f" for="eff"><span>Mowing efficiency (%)</span><input id="eff" type="number" inputmode="decimal" min="1" step="any" value="75"><small>Lost to turns and overlap. Lower for small or fenced yards</small></label>
+<label class="f" for="trim"><span>Trim, edge and blow (minutes)</span><input id="trim" type="number" inputmode="decimal" min="0" step="any" value="12"><small>Everything after the mowing</small></label>
+<label class="f" for="drive"><span>Drive and unload (minutes)</span><input id="drive" type="number" inputmode="decimal" min="0" step="any" value="10"><small>Your share for this stop</small></label>
+<label class="f" for="wage"><span>Pay per hour ($)</span><input id="wage" type="number" inputmode="decimal" min="0" step="any" value="22"><small>Including payroll taxes. Count yourself</small></label>
+<label class="f" for="equip"><span>Equipment cost per hour ($)</span><input id="equip" type="number" inputmode="decimal" min="0" step="any" value="8"><small>Fuel, blades, repairs, replacement</small></label>
+<label class="f" for="truck"><span>Truck cost for this stop ($)</span><input id="truck" type="number" inputmode="decimal" min="0" step="any" value="3"><small>Miles driven &times; your cost per mile</small></label>
+<label class="f" for="margin"><span>Target margin (%)</span><input id="margin" type="number" inputmode="decimal" min="0" step="any" value="55"><small>Must also cover insurance, ads and quiet months</small></label>
+</div>
+<div class="out" aria-live="polite">
+<p class="verdict" id="verdict"></p>
+<div class="stats"><div><b id="price">-</b><span>Price per cut</span></div><div><b id="time">-</b><span>Total time per cut</span></div><div><b id="cost">-</b><span>Your cost per cut</span></div></div>
+<p class="work" id="work"></p>
+</div>
+</form>
+
+<h2>How the mowing time is estimated</h2>
+<div class="note"><p><strong>Square feet per hour = deck width in feet &times; speed in mph &times; 5,280 &times; efficiency</strong></p></div>
+<p>A 48-inch deck at 4 mph covers 84,480 square feet an hour on paper. Turning, overlap and obstacles take part of that away, so at 75% efficiency it is about 63,360.</p>
+<h2>Worked example</h2>
+<ol><li>8,000 sq ft &divide; 63,360 per hour = 7.6 minutes of mowing.</li><li>Add 12 minutes of trimming and 10 minutes of driving: 29.6 minutes.</li><li>Labor $10.84, equipment $2.61, truck $3.00: <strong>$16.45</strong> cost.</li><li>For a 55% margin, divide by 0.45: <strong>$36.57</strong> per cut.</li></ol>
+<h2>The mowing is the small part</h2>
+<p>In this example the mower runs for less than 8 of 30 minutes. A lawn twice the size adds only 7.6 minutes, while a client 15 minutes off your route adds 15. That is why small yards need a minimum price and why three clients on one street are worth more than three across town.</p>
+<h2>When to charge more</h2>
+<ul><li><strong>First cut or overgrown grass:</strong> it can need two passes, so quote it separately.</li><li><strong>Every two weeks instead of weekly:</strong> the grass is longer and slower to cut.</li><li><strong>Slopes, gates and playsets:</strong> lower the efficiency to 50 or 60%.</li></ul>
+
+<h2 id="template">Know which lawns are worth keeping</h2>
+<p>This workbook works out profit for every client from the visits you log.</p>
+<div class="product">
+<h3 style="margin-top:0">Lawn Care Business Profit Tracker: Profit Per Client (Excel + Google Sheets)</h3>
+<ul><li>Profit per client after labor, drive time, truck and supplies</li><li>A verdict for each client: star, OK, underpriced or losing money</li><li>Suggested price per visit for your target margin</li><li>Estimated hours against actual hours on site</li><li>Quote calculator for new clients</li></ul>
+<p style="margin-top:18px"><a class="cta" href="https://prohackerharish.gumroad.com/l/gcljc?utm_source=freetoolhub&amp;utm_medium=tool&amp;utm_campaign=lawn-care" target="_blank" rel="noopener">Get it for $9.99</a></p>
+<p class="fine">One .xlsx file with sample data, sold through Gumroad. Works in Excel 2019 or newer, Microsoft 365 and Google Sheets, with no macros. A planning tool, not financial or tax advice. Made by Awakio Labs, who also run FreeToolHub, with the help of AI tools.</p>
+</div>
+
+<h2>Questions</h2>
+<details><summary>How do I measure a lawn without visiting?</summary><p>Use the measuring tool in Google Maps or Google Earth. Trace the grass areas and leave out the house, driveway and beds.</p></details><details><summary>How many square feet are in an acre?</summary><p>43,560. A quarter acre is 10,890 square feet, but the grass is less than that once you take out the house and driveway.</p></details><details><summary>Why is the target margin so high?</summary><p>The cost here covers only this visit. The margin still has to pay for insurance, advertising, rained-off days and the months when nothing grows.</p></details>
+<p style="margin-top:22px">Your numbers stay in your browser. Nothing you type is sent to a server.</p>
+<p>Related: <a href="/tools/cleaning-price-calculator">Cleaning Service Price Calculator</a>, <a href="/tools/mileage-deduction-calculator">Mileage Deduction Calculator</a>, <a href="/tools/self-employment-tax-calculator">Self-Employment Tax Calculator</a>.</p>
+</main>
+<footer><a href="/">All tools</a><a href="/blog">Guides</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function vals(ids){var v={};for(var k=0;k<ids.length;k++){var s=$(ids[k]).value;v[ids[k]]=parseFloat(s);if(s===''||!isFinite(v[ids[k]])||v[ids[k]]<0)return null}return v}
+function m(x,c){return (x<0?'-':'')+(c||'$')+Math.abs(x).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fail(t,o){$('verdict').className='verdict';$('verdict').textContent=t;o.forEach(function(i){$(i).textContent='-'});$('work').textContent=''}
+function run(){var o=['price','time','cost'],v=vals(['area','deck','mph','eff','trim','drive','wage','equip','truck','margin']);if(!v||!v.deck||!v.mph||!v.eff)return fail('Fill in every box. Width, speed and efficiency must be above zero.',o);
+if(v.margin>=100)return fail('Target margin must be below 100%.',o);if(v.eff>100)return fail('Efficiency cannot be above 100%.',o);
+var mow=v.area/(v.deck/12*v.mph*5280*v.eff/100)*60,site=mow+v.trim,all=site+v.drive,lab=all/60*v.wage,eq=site/60*v.equip,c=lab+eq+v.truck,p=c/(1-v.margin/100);
+$('price').textContent=m(p);$('time').textContent=Math.round(all)+' min';$('cost').textContent=m(c);
+$('verdict').className='verdict ok';$('verdict').textContent='Charge about '+m(p)+' per cut';
+$('work').textContent='Mowing '+mow.toFixed(1)+' min + trimming '+v.trim+' min + driving '+v.drive+' min. Labor '+m(lab)+' + equipment '+m(eq)+' + truck '+m(v.truck)+' = '+m(c)+'.'}
+$('calc').addEventListener('input',run);run();
+})();
+</script>
+</body>
+</html>

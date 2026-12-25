@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="google-adsense-account" content="ca-pub-7375517399950697">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auto Repair Labor Rate Calculator for Shops and Mechanics</title>
+<meta name="description" content="Work out the hourly labor rate your repair shop or mobile mechanic business needs, from wages, overhead, billable hours and target profit.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://freetoolhub.app/tools/auto-repair-labor-rate-calculator">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Auto Repair Labor Rate Calculator for Shops and Mechanics">
+<meta property="og:description" content="Work out the hourly labor rate your repair shop or mobile mechanic business needs, from wages, overhead, billable hours and target profit.">
+<meta property="og:url" content="https://freetoolhub.app/tools/auto-repair-labor-rate-calculator">
+<meta property="og:site_name" content="FreeToolHub">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231b1a17'/><polygon points='50,8 82,26 82,62 50,80 18,62 18,26' fill='none' stroke='%23ec5a13' stroke-width='5'/><polygon points='50,24 68,34 68,54 50,64 32,54 32,34' fill='%23ec5a13'/><text x='50' y='56' font-size='22' text-anchor='middle' fill='white' font-family='system-ui' font-weight='700'>FT</text></svg>">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://freetoolhub.app/"}, {"@type": "ListItem", "position": 2, "name": "Auto Repair Labor Rate Calculator", "item": "https://freetoolhub.app/tools/auto-repair-labor-rate-calculator"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Auto Repair Labor Rate Calculator", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "description": "Work out the hourly labor rate your repair shop or mobile mechanic business needs, from wages, overhead, billable hours and target profit.", "url": "https://freetoolhub.app/tools/auto-repair-labor-rate-calculator", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<style>
+.page-wrap{max-width:740px;margin:0 auto;padding:40px 24px 72px}
+h1{font-family:var(--display);font-size:32px;font-weight:700;letter-spacing:-.03em;line-height:1.15;margin:0 0 12px}
+h2{font-family:var(--display);font-size:20px;font-weight:600;margin:36px 0 10px;letter-spacing:-.01em}
+p,li{font-size:16px;line-height:1.75;color:var(--ink)}
+p{margin:0 0 14px} ol,ul{padding-left:22px;margin:0 0 14px} li{margin-bottom:6px}
+.meta{font-size:13px;color:var(--muted);margin-bottom:28px}
+.note{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:14px 16px;margin:20px 0}
+.note p{margin:0;font-size:14.5px}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--panel);font-weight:600}
+.cta{display:inline-block;margin:6px 0 4px;padding:10px 18px;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none}
+.postlist a{display:block;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:12px;text-decoration:none;color:var(--ink)}
+.postlist a:hover{border-color:var(--accent)}
+.postlist strong{display:block;font-family:var(--display);font-size:17px;margin-bottom:4px}
+.postlist span{font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:24px;text-align:center;font-size:12px;color:var(--muted)}
+footer a{color:var(--muted);margin:0 10px}
+
+.calc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600}
+.f small{font-weight:400;color:var(--muted);font-size:12.5px;line-height:1.4}
+.f input{width:100%;padding:11px 12px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel-2)}
+.f input:focus{outline:none;border-color:var(--accent);box-shadow:var(--shadow-glow)}
+.out{margin-top:20px;border-top:1px solid var(--line);padding-top:18px}
+.verdict{font-family:var(--display);font-size:21px;font-weight:700;line-height:1.3;margin:0 0 14px}
+.verdict.now{color:var(--err)} .verdict.ok{color:var(--ok)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stats div{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:12px}
+.stats b{display:block;font-family:var(--display);font-size:24px} .stats span{font-size:12.5px;color:var(--muted)}
+.work{font-size:14px;color:var(--muted);margin:14px 0 0;line-height:1.6}
+.product{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:22px;margin:16px 0}
+.product img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block}
+.product h3{font-family:var(--display);font-size:19px;margin:16px 0 8px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.fine{font-size:13px;color:var(--muted);margin:8px 0 0}
+details{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px 16px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:600} details p{margin:10px 0 0}
+@media(max-width:560px){.calc{padding:16px}.grid{gap:14px 12px}.f{justify-content:space-between}.f span{font-size:13.5px;line-height:1.3}.f small{font-size:11.5px;min-height:3.9em}.stats{grid-template-columns:1fr 1fr}.stats div:first-child{grid-column:1/-1}h1{font-size:27px}}
+</style>
+</head>
+<body>
+<nav class="page-nav">
+  <a href="/" class="page-nav-brand">FreeToolHub</a>
+  <div class="page-nav-links"><a href="/">All Tools</a><a href="/blog">Guides</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+</nav>
+<main class="page-wrap">
+<h1>Auto Repair Labor Rate Calculator</h1>
+<p>Find the hourly rate that covers your technician, your overhead and your profit. Results update as you type.</p>
+
+<form class="calc" id="calc" onsubmit="return false">
+<div class="grid">
+<label class="f" for="wage"><span>Technician pay per hour ($)</span><input id="wage" type="number" inputmode="decimal" min="0" step="any" value="28"><small>What you pay, or want to pay yourself</small></label>
+<label class="f" for="burden"><span>Payroll taxes and benefits (%)</span><input id="burden" type="number" inputmode="decimal" min="0" step="any" value="20"><small>Added on top of pay</small></label>
+<label class="f" for="paid"><span>Paid hours a month</span><input id="paid" type="number" inputmode="decimal" min="0" step="any" value="160"><small>Hours you pay for, one technician</small></label>
+<label class="f" for="bill"><span>Billed hours a month</span><input id="bill" type="number" inputmode="decimal" min="1" step="any" value="110"><small>Hours that end up on invoices</small></label>
+<label class="f" for="over"><span>Overhead a month ($)</span><input id="over" type="number" inputmode="decimal" min="0" step="any" value="6000"><small>Rent, tools, insurance, software. Share per technician</small></label>
+<label class="f" for="profit"><span>Target profit (%)</span><input id="profit" type="number" inputmode="decimal" min="0" step="any" value="20"><small>Share of labor sales</small></label>
+</div>
+<div class="out" aria-live="polite">
+<p class="verdict" id="verdict"></p>
+<div class="stats"><div><b id="rate">-</b><span>Labor rate to charge</span></div><div><b id="be">-</b><span>Break-even rate</span></div><div><b id="eff">-</b><span>Paid hours you bill</span></div></div>
+<p class="work" id="work"></p>
+</div>
+</form>
+
+<h2>How the rate is worked out</h2>
+<div class="note"><p><strong>Labor rate = (technician cost + overhead) &divide; billed hours &divide; (1 &minus; profit)</strong></p></div>
+<p>Many shops set the rate by asking what the garage down the road charges. That tells you what customers are used to, not what you need. Start with your own costs, then compare.</p>
+<h2>Worked example</h2>
+<ol><li>Pay: $28 plus 20% is $33.60 an hour. For 160 paid hours that is $5,376.</li><li>Add $6,000 overhead: $11,376 a month.</li><li>Divide by 110 billed hours: <strong>$103.42</strong>. This is break-even.</li><li>For 20% profit, divide by 0.80: <strong>$129.27</strong> an hour.</li></ol>
+<h2>Billed hours matter most</h2>
+<p>A technician paid for 160 hours never bills 160. Test drives, waiting for parts, comebacks and cleaning up take time. With the same costs, billing 130 hours instead of 110 brings the rate down from $129.27 to $109.38. Raising billed hours is often easier than raising the price.</p>
+<h2>Common mistakes</h2>
+<ul><li><strong>Leaving out your own pay.</strong> If you turn the spanners yourself, your wage is a cost, not the profit.</li><li><strong>Using parts markup to hide a low rate.</strong> It works until a customer brings their own parts.</li><li><strong>Forgetting travel.</strong> Mobile mechanics should add a call-out fee or count driving hours as paid but not billed.</li></ul>
+
+<h2 id="template">Need this for every job, not just one rate?</h2>
+<p>This workbook tracks each job from estimate to invoice and shows which ones made money.</p>
+<div class="product">
+<h3 style="margin-top:0">Auto Repair Shop &amp; Mobile Mechanic System (Excel + Google Sheets)</h3>
+<ul><li>Job cards with status, labor, parts and sublet lines</li><li>Estimates, repair orders and invoices with tax and balance due</li><li>Service reminders and follow-ups for declined work</li><li>Parts stock with reorder alerts</li><li>Technician report with hours, efficiency and commission</li></ul>
+<p style="margin-top:18px"><a class="cta" href="https://prohackerharish.gumroad.com/l/hzlghq?utm_source=freetoolhub&amp;utm_medium=tool&amp;utm_campaign=auto-repair" target="_blank" rel="noopener">Get it for $14.99</a></p>
+<p class="fine">One .xlsx file with sample data, sold through Gumroad. Works in Excel 2019 or newer, Microsoft 365 and Google Sheets, with no macros. A planning tool, not financial or tax advice. Made by Awakio Labs, who also run FreeToolHub, with the help of AI tools.</p>
+</div>
+
+<h2>Questions</h2>
+<details><summary>Should parts be included in the labor rate?</summary><p>No. Price parts separately with their own markup. This rate covers labor and overhead.</p></details><details><summary>What if I have several technicians?</summary><p>Enter one technician and that person's share of the overhead. If you have three, divide the overhead by three.</p></details><details><summary>Is flat-rate time the same as billed hours?</summary><p>Yes. If the guide says 2.0 hours and you bill 2.0, count 2.0 here, even if the work took 1.5.</p></details>
+<p style="margin-top:22px">Your numbers stay in your browser. Nothing you type is sent to a server.</p>
+<p>Related: <a href="/tools/reorder-point-calculator">Reorder Point Calculator</a>, <a href="/tools/margin">Margin and Markup Calculator</a>, <a href="/tools/invoice-generator">Invoice Generator</a>.</p>
+</main>
+<footer><a href="/">All tools</a><a href="/blog">Guides</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function vals(ids){var v={};for(var k=0;k<ids.length;k++){var s=$(ids[k]).value;v[ids[k]]=parseFloat(s);if(s===''||!isFinite(v[ids[k]])||v[ids[k]]<0)return null}return v}
+function m(x,c){return (x<0?'-':'')+(c||'$')+Math.abs(x).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fail(t,o){$('verdict').className='verdict';$('verdict').textContent=t;o.forEach(function(i){$(i).textContent='-'});$('work').textContent=''}
+function run(){var o=['rate','be','eff'],v=vals(['wage','burden','paid','bill','over','profit']);if(!v||v.bill<=0)return fail('Fill in every box. Billed hours must be above zero.',o);
+if(v.profit>=100)return fail('Target profit must be below 100%.',o);
+var lab=v.wage*(1+v.burden/100)*v.paid,be=(lab+v.over)/v.bill,r=be/(1-v.profit/100);
+$('rate').textContent=m(r);$('be').textContent=m(be);$('eff').textContent=v.paid?Math.round(v.bill/v.paid*100)+'%':'-';
+$('verdict').className='verdict ok';$('verdict').textContent='Charge about '+m(r)+' an hour';
+$('work').textContent='Technician '+m(lab)+' + overhead '+m(v.over)+' = '+m(lab+v.over)+' a month, spread over '+v.bill+' billed hours.'}
+$('calc').addEventListener('input',run);run();
+})();
+</script>
+</body>
+</html>

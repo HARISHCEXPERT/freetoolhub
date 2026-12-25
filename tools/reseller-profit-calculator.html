@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="google-adsense-account" content="ca-pub-7375517399950697">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vinted, eBay and Depop Profit Calculator (UK, 2026) | FreeToolHub</title>
+<meta name="description" content="See your real profit on a Vinted, eBay or Depop sale after fees, postage, packaging and bumps, plus the lowest price you can accept.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://freetoolhub.app/tools/reseller-profit-calculator">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vinted, eBay and Depop Profit Calculator (UK, 2026)">
+<meta property="og:description" content="See your real profit on a Vinted, eBay or Depop sale after fees, postage, packaging and bumps, plus the lowest price you can accept.">
+<meta property="og:url" content="https://freetoolhub.app/tools/reseller-profit-calculator">
+<meta property="og:site_name" content="FreeToolHub">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231b1a17'/><polygon points='50,8 82,26 82,62 50,80 18,62 18,26' fill='none' stroke='%23ec5a13' stroke-width='5'/><polygon points='50,24 68,34 68,54 50,64 32,54 32,34' fill='%23ec5a13'/><text x='50' y='56' font-size='22' text-anchor='middle' fill='white' font-family='system-ui' font-weight='700'>FT</text></svg>">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://freetoolhub.app/"}, {"@type": "ListItem", "position": 2, "name": "Vinted, eBay and Depop Profit Calculator", "item": "https://freetoolhub.app/tools/reseller-profit-calculator"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Vinted, eBay and Depop Profit Calculator", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "description": "See your real profit on a Vinted, eBay or Depop sale after fees, postage, packaging and bumps, plus the lowest price you can accept.", "url": "https://freetoolhub.app/tools/reseller-profit-calculator", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<style>
+.page-wrap{max-width:740px;margin:0 auto;padding:40px 24px 72px}
+h1{font-family:var(--display);font-size:32px;font-weight:700;letter-spacing:-.03em;line-height:1.15;margin:0 0 12px}
+h2{font-family:var(--display);font-size:20px;font-weight:600;margin:36px 0 10px;letter-spacing:-.01em}
+p,li{font-size:16px;line-height:1.75;color:var(--ink)}
+p{margin:0 0 14px} ol,ul{padding-left:22px;margin:0 0 14px} li{margin-bottom:6px}
+.meta{font-size:13px;color:var(--muted);margin-bottom:28px}
+.note{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:14px 16px;margin:20px 0}
+.note p{margin:0;font-size:14.5px}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--panel);font-weight:600}
+.cta{display:inline-block;margin:6px 0 4px;padding:10px 18px;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none}
+.postlist a{display:block;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:12px;text-decoration:none;color:var(--ink)}
+.postlist a:hover{border-color:var(--accent)}
+.postlist strong{display:block;font-family:var(--display);font-size:17px;margin-bottom:4px}
+.postlist span{font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:24px;text-align:center;font-size:12px;color:var(--muted)}
+footer a{color:var(--muted);margin:0 10px}
+
+.calc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600}
+.f small{font-weight:400;color:var(--muted);font-size:12.5px;line-height:1.4}
+.f input{width:100%;padding:11px 12px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel-2)}
+.f input:focus{outline:none;border-color:var(--accent);box-shadow:var(--shadow-glow)}
+.out{margin-top:20px;border-top:1px solid var(--line);padding-top:18px}
+.verdict{font-family:var(--display);font-size:21px;font-weight:700;line-height:1.3;margin:0 0 14px}
+.verdict.now{color:var(--err)} .verdict.ok{color:var(--ok)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stats div{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:12px}
+.stats b{display:block;font-family:var(--display);font-size:24px} .stats span{font-size:12.5px;color:var(--muted)}
+.work{font-size:14px;color:var(--muted);margin:14px 0 0;line-height:1.6}
+.product{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:22px;margin:16px 0}
+.product img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block}
+.product h3{font-family:var(--display);font-size:19px;margin:16px 0 8px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.fine{font-size:13px;color:var(--muted);margin:8px 0 0}
+details{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px 16px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:600} details p{margin:10px 0 0}
+@media(max-width:560px){.calc{padding:16px}.grid{gap:14px 12px}.f{justify-content:space-between}.f span{font-size:13.5px;line-height:1.3}.f small{font-size:11.5px;min-height:3.9em}.stats{grid-template-columns:1fr 1fr}.stats div:first-child{grid-column:1/-1}h1{font-size:27px}}
+</style>
+</head>
+<body>
+<nav class="page-nav">
+  <a href="/" class="page-nav-brand">FreeToolHub</a>
+  <div class="page-nav-links"><a href="/">All Tools</a><a href="/blog">Guides</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+</nav>
+<main class="page-wrap">
+<h1>Vinted, eBay and Depop Profit Calculator</h1>
+<p>Find out what you really keep from a sale, and the lowest offer you can accept. Results update as you type.</p>
+
+<form class="calc" id="calc" onsubmit="return false">
+<div class="grid">
+<label class="f" for="plat"><span>Platform</span><select id="plat" style="width:100%;padding:11px 12px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel-2);color:var(--ink)"><option value="0,0">Vinted</option><option value="0,0">eBay UK, private seller</option><option value="2.9,0.3" selected>Depop UK</option><option value="">Other: enter fees below</option></select><small>Sets the two fee boxes for you</small></label>
+<label class="f" for="curr"><span>Currency</span><select id="curr" style="width:100%;padding:11px 12px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel-2);color:var(--ink)"><option>£</option><option>€</option></select><small>Changes the symbol only</small></label>
+<label class="f" for="sale"><span>Sale price</span><input id="sale" type="number" inputmode="decimal" min="0" step="any" value="22"><small>What the buyer pays for the item</small></label>
+<label class="f" for="item"><span>What you paid for it</span><input id="item" type="number" inputmode="decimal" min="0" step="any" value="6"><small>Your purchase cost</small></label>
+<label class="f" for="pin"><span>Postage paid by buyer</span><input id="pin" type="number" inputmode="decimal" min="0" step="any" value="3.99"><small>Enter 0 if the platform sends the label</small></label>
+<label class="f" for="pout"><span>Postage you pay</span><input id="pout" type="number" inputmode="decimal" min="0" step="any" value="3.99"><small>Enter 0 if the platform sends the label</small></label>
+<label class="f" for="pack"><span>Packaging and cleaning</span><input id="pack" type="number" inputmode="decimal" min="0" step="any" value="0.4"><small>Bags, tape, laundry</small></label>
+<label class="f" for="bump"><span>Bumps or ads</span><input id="bump" type="number" inputmode="decimal" min="0" step="any" value="1"><small>For this item</small></label>
+<label class="f" for="pct"><span>Seller fee (%)</span><input id="pct" type="number" inputmode="decimal" min="0" step="any" value="2.9"><small>Charged on price plus postage</small></label>
+<label class="f" for="fix"><span>Fixed fee per sale</span><input id="fix" type="number" inputmode="decimal" min="0" step="any" value="0.3"><small>Added to each sale</small></label>
+</div>
+<div class="out" aria-live="polite">
+<p class="verdict" id="verdict"></p>
+<div class="stats"><div><b id="net">-</b><span>Profit</span></div><div><b id="roi">-</b><span>Return on item cost</span></div><div><b id="low">-</b><span>Lowest price to break even</span></div></div>
+<p class="work" id="work"></p>
+</div>
+</form>
+
+<h2>Seller fees in the UK, December 2026</h2>
+<table><tr><th>Platform</th><th>What the seller pays</th></tr><tr><td>Vinted</td><td>No selling fee. Bumps are optional.</td></tr><tr><td>eBay, private seller</td><td>No final value fee in most categories</td></tr><tr><td>Depop</td><td>No selling fee, but payment processing of 2.9% + &pound;0.30 on price and postage</td></tr><tr><td>eBay, business seller</td><td>A percentage that depends on the category, plus a fee per order. Choose "Other" and enter your rates.</td></tr></table>
+<p>Fees change and differ outside the UK, so check the platform's own fee page before you price a large batch. On all three, the buyer pays a separate protection or marketplace fee. It does not reduce what you receive, but it does make the item dearer for the buyer.</p>
+<h2>Worked example: a &pound;22 jumper on Depop</h2>
+<ol><li>The buyer pays &pound;22 plus &pound;3.99 postage: &pound;25.99.</li><li>Fee: 2.9% of &pound;25.99 plus 30p = &pound;1.05.</li><li>Costs: item &pound;6, postage &pound;3.99, packaging 40p, bump &pound;1.</li><li>Profit: <strong>&pound;13.55</strong>. You could accept an offer as low as &pound;8.05 before losing money.</li></ol>
+<h2>Costs people forget</h2>
+<ul><li><strong>Items that never sell.</strong> If one in five stays on the shelf, the other four must pay for it.</li><li><strong>Returns.</strong> Lost postage on one return can wipe out the profit from two sales.</li><li><strong>Fuel and parking</strong> for charity shops and car boots. Split it over what you bought that day.</li></ul>
+<h2>Do you have to tell HMRC?</h2>
+<p>Platforms report sellers to HMRC once they pass a yearly limit of sales or income. Selling your own old clothes is usually not trading, while buying to resell usually is, and then the &pound;1,000 trading allowance matters. Check GOV.UK or ask an accountant about your case.</p>
+
+<h2 id="template">Track every item from bought to sold</h2>
+<p>The calculator handles one sale. This workbook keeps your whole stock.</p>
+<div class="product">
+<h3 style="margin-top:0">Reseller Profit Tracker UK / EU for Vinted, eBay &amp; Depop (Excel + Google Sheets)</h3>
+<ul><li>Profit, return and days to sell for each item</li><li>Shows old and dead stock and the cash tied up in it</li><li>Yearly sales count and value per platform</li><li>Compares charity shops, car boots, wholesale and other sources</li><li>Editable currency and fees</li></ul>
+<p style="margin-top:18px"><a class="cta" href="https://prohackerharish.gumroad.com/l/tnwsnb?utm_source=freetoolhub&amp;utm_medium=tool&amp;utm_campaign=reseller" target="_blank" rel="noopener">Get it for $7.99</a></p>
+<p class="fine">One .xlsx file with sample data, sold through Gumroad. Works in Excel 2010 or newer and in Google Sheets, with no macros. A planning tool, not financial or tax advice. Made by Awakio Labs, who also run FreeToolHub, with the help of AI tools.</p>
+</div>
+
+<h2>Questions</h2>
+<details><summary>Where do I enter Vinted postage?</summary><p>Usually nowhere. The buyer pays for a prepaid label, so leave both postage boxes at 0.</p></details><details><summary>Does the profit include tax?</summary><p>No. It is profit before tax.</p></details><details><summary>What is a good return on item cost?</summary><p>It depends on how fast things sell. Doubling your money in a week beats tripling it in six months, because you can use the cash again.</p></details>
+<p style="margin-top:22px">Your numbers stay in your browser. Nothing you type is sent to a server.</p>
+<p>Related: <a href="/tools/margin">Margin and Markup Calculator</a>, <a href="/tools/reorder-point-calculator">Reorder Point Calculator</a>, <a href="/tools/discount">Discount Calculator</a>.</p>
+</main>
+<footer><a href="/">All tools</a><a href="/blog">Guides</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function vals(ids){var v={};for(var k=0;k<ids.length;k++){var s=$(ids[k]).value;v[ids[k]]=parseFloat(s);if(s===''||!isFinite(v[ids[k]])||v[ids[k]]<0)return null}return v}
+function m(x,c){return (x<0?'-':'')+(c||'$')+Math.abs(x).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fail(t,o){$('verdict').className='verdict';$('verdict').textContent=t;o.forEach(function(i){$(i).textContent='-'});$('work').textContent=''}
+function run(){var o=['net','roi','low'],v=vals(['sale','item','pin','pout','pack','bump','pct','fix']);if(!v)return fail('Fill in every box with zero or a positive number.',o);
+if(v.pct>=100)return fail('Seller fee must be below 100%.',o);
+var c=$('curr').value,k=v.pct/100,fee=(v.sale+v.pin)*k+v.fix,cost=v.item+v.pout+v.pack+v.bump,n=v.sale+v.pin-fee-cost,low=Math.max(0,(cost+v.fix)/(1-k)-v.pin);
+$('net').textContent=m(n,c);$('roi').textContent=v.item?Math.round(n/v.item*100)+'%':'-';$('low').textContent=m(Math.ceil(low*100-1e-6)/100,c);
+$('verdict').className='verdict '+(n<0?'now':'ok');$('verdict').textContent=n<0?'You lose '+m(-n,c)+' on this sale':'You keep '+m(n,c)+' from this sale';
+$('work').textContent='In: '+m(v.sale+v.pin,c)+'. Out: item '+m(v.item,c)+', fees '+m(fee,c)+', postage '+m(v.pout,c)+', packaging '+m(v.pack,c)+', bumps '+m(v.bump,c)+'.'}
+$('plat').addEventListener('change',function(){if(this.value){var x=this.value.split(',');$('pct').value=x[0];$('fix').value=x[1]}run()});
+['pct','fix'].forEach(function(i){$(i).addEventListener('input',function(){$('plat').value=''})});$('curr').addEventListener('change',run);
+$('calc').addEventListener('input',run);run();
+})();
+</script>
+</body>
+</html>

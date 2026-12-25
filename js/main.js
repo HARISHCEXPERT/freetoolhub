@@ -348,7 +348,7 @@ const TOOLS = [];
 const T = (cat, id, name, desc, render) => TOOLS.push({ cat, id, name, desc, render });
 
 /* ---------------- DEVELOPER ---------------- */
-T('dev', 'json-formatter', 'JSON Formatter', 'Beautify, minify & sort JSON.', root => ioTool(root, {
+T('dev', 'json-formatter', 'JSON Formatter', "Indent, minify or sort JSON. Your data stays in the browser.", root => ioTool(root, {
   placeholder: '{"hello":"world"}', dlName: 'formatted.json', wrapOut: false, auto: true,
   sample: '{"name":"Ada","langs":["JS","Py"],"active":true,"meta":{"id":7,"score":9.5}}',
   actions: [
@@ -358,26 +358,26 @@ T('dev', 'json-formatter', 'JSON Formatter', 'Beautify, minify & sort JSON.', ro
     { name: 'Sort keys', run: t => JSON.stringify(JSON.parse(t), (k, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort((a, b) => a[0].localeCompare(b[0]))) : v, 2) },
   ],
 }));
-T('dev', 'json-validator', 'JSON Validator', 'Check JSON validity with error location.', root => ioTool(root, {
+T('dev', 'json-validator', 'JSON Validator', "Check JSON and see where it breaks.", root => ioTool(root, {
   placeholder: '{"a":1,}', auto: true,
   actions: [{ name: 'Validate', primary: true, ok: '✓ Valid JSON', run: t => { const o = JSON.parse(t); const c = JSON.stringify(o).length; return JSON.stringify(o, null, 2); } }],
   note: 'Output shows the parsed & re-formatted JSON. Errors point to the offending position.',
 }));
-T('dev', 'json-minifier', 'JSON Minifier', 'Strip whitespace from JSON.', root => ioTool(root, {
+T('dev', 'json-minifier', 'JSON Minifier', "Remove the spacing from JSON without changing the data.", root => ioTool(root, {
   placeholder: '{ "a": 1 }', dlName: 'min.json', auto: true,
   actions: [{ name: 'Minify', primary: true, run: t => JSON.stringify(JSON.parse(t)) }],
 }));
-T('dev', 'json-to-csv', 'JSON → CSV', 'Convert a JSON array of objects to CSV.', root => ioTool(root, {
+T('dev', 'json-to-csv', 'JSON to CSV', "Turn a JSON array of objects into a CSV file.", root => ioTool(root, {
   placeholder: '[{"name":"A","age":30}]', dlName: 'data.csv', wrapOut: true,
   sample: '[{"name":"Ada","city":"NYC","age":30},{"name":"Linus","city":"Helsinki","age":54}]',
   actions: [{ name: 'Convert to CSV', primary: true, run: t => jsonToCsv(JSON.parse(t)) }],
 }));
-T('dev', 'json-to-xml', 'JSON → XML', 'Convert JSON to formatted XML.', root => ioTool(root, {
+T('dev', 'json-to-xml', 'JSON to XML', "Convert JSON to indented XML.", root => ioTool(root, {
   placeholder: '{"user":{"id":1}}', dlName: 'data.xml',
   sample: '{"users":[{"id":1,"name":"Ada"},{"id":2,"name":"Linus"}]}',
   actions: [{ name: 'Convert to XML', primary: true, run: t => jsonToXml(JSON.parse(t)) }],
 }));
-T('dev', 'json-diff', 'JSON Diff', 'Compare two JSON values (line diff of formatted output).', root => {
+T('dev', 'json-diff', 'JSON Diff', "Compare two JSON values and see what changed.", root => {
   root.innerHTML = `<div class="tool-body">
     <div class="io-grid">
       <div class="io-col"><span class="io-label">A</span><textarea class="ta" id="da" spellcheck="false">{"a":1,"b":2}</textarea></div>
@@ -400,30 +400,30 @@ T('dev', 'json-diff', 'JSON Diff', 'Compare two JSON values (line diff of format
     } catch (e) { $('#dout', root).innerHTML = errBox(e.message); }
   };
 });
-T('dev', 'xml-formatter', 'XML Formatter', 'Pretty-print and indent XML.', root => ioTool(root, {
+T('dev', 'xml-formatter', 'XML Formatter', "Indent XML so you can read it, or minify it.", root => ioTool(root, {
   placeholder: '<a><b>1</b></a>', dlName: 'formatted.xml', auto: true,
   sample: '<root><user id="1"><name>Ada</name></user></root>',
   actions: [{ name: 'Format', primary: true, run: t => formatXml(t) }, { name: 'Minify', run: t => t.replace(/>\s+</g, '><').trim() }],
 }));
-T('dev', 'yaml-to-json', 'YAML → JSON', 'Convert common YAML to JSON.', root => ioTool(root, {
+T('dev', 'yaml-to-json', 'YAML to JSON', "Convert everyday YAML to formatted JSON.", root => ioTool(root, {
   placeholder: 'name: Ada\nage: 30', dlName: 'data.json', auto: true,
   sample: 'name: Ada\nlangs:\n  - JS\n  - Python\nactive: true\nmeta:\n  id: 7\n  score: 9.5',
   actions: [{ name: 'To JSON', primary: true, run: t => JSON.stringify(parseYaml(t), null, 2) }],
   note: 'Handles common YAML (maps, lists, scalars). Very advanced YAML features are not supported.',
 }));
-T('dev', 'sql-formatter', 'SQL Formatter', 'Format SQL onto readable lines.', root => ioTool(root, {
+T('dev', 'sql-formatter', 'SQL Formatter', "Break a long SQL query onto readable lines.", root => ioTool(root, {
   placeholder: 'select * from users where id=1', dlName: 'query.sql', wrapOut: true, auto: true,
   sample: 'select id, name, email from users u inner join orders o on o.uid=u.id where u.active=1 and o.total>100 order by o.total desc limit 10',
   actions: [{ name: 'Format', primary: true, run: t => formatSql(t) }, { name: 'Minify', run: t => t.replace(/\s+/g, ' ').trim() }],
 }));
-T('dev', 'base64', 'Base64 Encode / Decode', 'UTF-8 safe Base64.', root => ioTool(root, {
+T('dev', 'base64', 'Base64 Encode / Decode', "Convert text to Base64 and back, including Hindi and emoji.", root => ioTool(root, {
   placeholder: 'Hello, 世界', wrapIn: true, wrapOut: true,
   actions: [
     { name: 'Encode', primary: true, run: t => btoa(unescape(encodeURIComponent(t))) },
     { name: 'Decode', run: t => decodeURIComponent(escape(atob(t.trim()))) },
   ],
 }));
-T('dev', 'url-encode', 'URL Encode / Decode', 'Percent-encode text and URLs.', root => ioTool(root, {
+T('dev', 'url-encode', 'URL Encode / Decode', "Percent-encode text for URLs, or decode it back.", root => ioTool(root, {
   placeholder: 'hello world & friends', wrapIn: true, wrapOut: true,
   actions: [
     { name: 'Encode component', primary: true, run: t => encodeURIComponent(t) },
@@ -431,12 +431,12 @@ T('dev', 'url-encode', 'URL Encode / Decode', 'Percent-encode text and URLs.', r
     { name: 'Decode', run: t => decodeURIComponent(t) },
   ],
 }));
-T('dev', 'uuid', 'UUID Generator', 'Generate v4 UUIDs.', root => calcTool(root, {
+T('dev', 'uuid', 'UUID Generator', "Random UUIDs, one at a time or up to 1,000.", root => calcTool(root, {
   button: 'Generate',
   fields: [{ id: 'n', label: 'How many', type: 'number', value: 5, min: 1, max: 1000 }, { id: 'up', label: 'Uppercase', type: 'checkbox' }],
   compute: v => { const n = clamp(parseInt(v.n) || 1, 1, 1000); let list = Array.from({ length: n }, () => crypto.randomUUID()); if (v.up) list = list.map(x => x.toUpperCase()); return outBlock(list.join('\n'), 'uuidout', 'uuids.txt'); },
 }));
-T('dev', 'regex-tester', 'Regex Tester', 'Test patterns live with match highlighting & groups.', root => {
+T('dev', 'regex-tester', 'Regex Tester', "Try a pattern on your text and see matches as you type.", root => {
   root.innerHTML = `<div class="tool-body">
     <div class="field-row">
       <div class="field" style="grid-column:1/-1"><label>Pattern</label>
@@ -463,7 +463,7 @@ T('dev', 'regex-tester', 'Regex Tester', 'Test patterns live with match highligh
   ['rpat', 'rflag', 'rtext'].forEach(id => $('#' + id, root).addEventListener('input', run));
   run();
 });
-T('dev', 'jwt-decoder', 'JWT Decoder', 'Decode a JWT header & payload (no verification).', root => {
+T('dev', 'jwt-decoder', 'JWT Decoder', "Read the header, claims and expiry of a JSON Web Token.", root => {
   root.innerHTML = `<div class="tool-body">
     <div class="field"><label>JWT token</label><textarea class="ta wrap" id="jin" style="min-height:120px" placeholder="eyJ..." spellcheck="false"></textarea></div>
     <div id="jout"></div></div>`;
@@ -483,7 +483,7 @@ T('dev', 'jwt-decoder', 'JWT Decoder', 'Decode a JWT header & payload (no verifi
   };
   $('#jin', root).addEventListener('input', run);
 });
-T('dev', 'hash-generator', 'Hash Generator', 'MD5, SHA-1, SHA-256, SHA-512 of text.', root => {
+T('dev', 'hash-generator', 'Hash Generator', "Five hashes of your text at once, calculated in the browser.", root => {
   root.innerHTML = `<div class="tool-body">
     <div class="field"><label>Text</label><textarea class="ta wrap" id="hin" style="min-height:120px" placeholder="Type to hash…" spellcheck="false"></textarea></div>
     <div id="hout"></div></div>`;
@@ -496,7 +496,7 @@ T('dev', 'hash-generator', 'Hash Generator', 'MD5, SHA-1, SHA-256, SHA-512 of te
   };
   $('#hin', root).addEventListener('input', run);
 });
-T('dev', 'unix-timestamp', 'Unix Timestamp Converter', 'Convert between Unix time and dates.', root => {
+T('dev', 'unix-timestamp', 'Unix Timestamp Converter', "Convert epoch time to a date, or a date to epoch time.", root => {
   root.innerHTML = `<div class="tool-body">
     <div class="field-row">
       <div class="field"><label>Unix timestamp <span class="hint">(s or ms)</span></label><input class="fld" id="ts" placeholder="1700000000"></div>
@@ -523,7 +523,7 @@ function relTime(d) {
   const u = [['year', 31536000], ['month', 2592000], ['day', 86400], ['hour', 3600], ['minute', 60], ['second', 1]];
   for (const [n, sec] of u) if (abs >= sec || n === 'second') return f.format(Math.round(s / sec), n);
 }
-T('dev', 'color-converter', 'Color Converter', 'HEX ⇄ RGB ⇄ HSL with live swatch.', root => {
+T('dev', 'color-converter', 'Color Converter', "Get RGB and HSL values from a HEX code or color picker.", root => {
   root.innerHTML = `<div class="tool-body"><div class="field-row">
     <div class="field"><label>Pick a color</label><input type="color" id="cpick" value="#ec5a13" style="width:100%;height:46px;border:1px solid var(--line);border-radius:10px;background:var(--panel);cursor:pointer"></div>
     <div class="field"><label>HEX</label><input class="fld" id="chex" value="#ec5a13"></div>
@@ -542,14 +542,14 @@ T('dev', 'color-converter', 'Color Converter', 'HEX ⇄ RGB ⇄ HSL with live sw
   $('#chex', root).addEventListener('input', e => { render(e.target.value); if (/^#?[0-9a-f]{6}$/i.test(e.target.value)) $('#cpick', root).value = '#' + e.target.value.replace('#', ''); });
   render('#ec5a13');
 });
-T('dev', 'html-escape', 'HTML Escape / Unescape', 'Encode & decode HTML entities.', root => ioTool(root, {
+T('dev', 'html-escape', 'HTML Escape / Unescape', "Turn special characters into HTML entities and back.", root => ioTool(root, {
   placeholder: '<div class="x">Tom & Jerry</div>', wrapIn: true, wrapOut: true,
   actions: [
     { name: 'Escape', primary: true, run: t => esc(t) },
     { name: 'Unescape', run: t => { const d = document.createElement('textarea'); d.innerHTML = t; return d.value; } },
   ],
 }));
-T('dev', 'markdown-preview', 'Markdown Preview', 'Live Markdown → HTML preview.', root => {
+T('dev', 'markdown-preview', 'Markdown Preview', "Write Markdown on one side and see the result on the other.", root => {
   root.innerHTML = `<div class="tool-body"><div class="io-grid">
     <div class="io-col"><span class="io-label">Markdown</span><textarea class="ta wrap" id="min" style="min-height:360px" spellcheck="false"># Hello\n\nThis is **bold**, *italic*, and \`code\`.\n\n- one\n- two\n\n> A quote\n\n[link](https://example.com)</textarea></div>
     <div class="io-col"><span class="io-label">Preview</span><div class="md-preview" id="mout" style="min-height:360px"></div></div></div></div>`;
@@ -566,17 +566,17 @@ function countStats(t) {
   const paras = (t.split(/\n\s*\n/).filter(p => p.trim()).length);
   return { words, chars, noSpace, lines, sentences, paras };
 }
-T('text', 'word-counter', 'Word Counter', 'Words, characters, sentences, reading time.', root => {
+T('text', 'word-counter', 'Word Counter', "Live count of words, characters, sentences and more.", root => {
   root.innerHTML = `<div class="tool-body"><textarea class="ta wrap" id="win" style="min-height:200px" placeholder="Start typing or paste text…"></textarea><div id="wout" style="margin-top:16px"></div></div>`;
   const run = () => { const s = countStats($('#win', root).value); $('#wout', root).innerHTML = bigResult(stat(fmt(s.words, 0), 'Words', true), stat(fmt(s.chars, 0), 'Characters'), stat(fmt(s.noSpace, 0), 'No spaces'), stat(fmt(s.sentences, 0), 'Sentences'), stat(fmt(s.paras, 0), 'Paragraphs'), stat(Math.max(1, Math.ceil(s.words / 200)) + ' min', 'Read time')); };
   $('#win', root).addEventListener('input', run); run();
 });
-T('text', 'char-counter', 'Character Counter', 'Live character & limit checker.', root => {
+T('text', 'char-counter', 'Character Counter', "Characters with and without spaces, updated as you type.", root => {
   root.innerHTML = `<div class="tool-body"><textarea class="ta wrap" id="cin" style="min-height:200px" placeholder="Type here…"></textarea><div id="cco" style="margin-top:16px"></div></div>`;
   const run = () => { const t = $('#cin', root).value; const s = countStats(t); $('#cco', root).innerHTML = bigResult(stat(fmt(t.length, 0), 'Characters', true), stat(fmt(s.noSpace, 0), 'Without spaces'), stat(fmt(s.words, 0), 'Words'), stat(fmt(s.lines, 0), 'Lines')); };
   $('#cin', root).addEventListener('input', run); run();
 });
-T('text', 'case-converter', 'Case Converter', 'UPPER, lower, Title, camelCase, snake_case & more.', root => {
+T('text', 'case-converter', 'Case Converter', "Change the case of any text in one click.", root => {
   const words = t => t.match(/[A-Za-z0-9]+/g) || [];
   ioTool(root, {
     placeholder: 'the quick brown Fox', wrapIn: true, wrapOut: true,
@@ -592,14 +592,14 @@ T('text', 'case-converter', 'Case Converter', 'UPPER, lower, Title, camelCase, s
     ],
   });
 });
-T('text', 'remove-duplicate-lines', 'Remove Duplicate Lines', 'Keep only unique lines.', root => ioTool(root, {
+T('text', 'remove-duplicate-lines', 'Remove Duplicate Lines', "Keep one copy of every line, in the original order.", root => ioTool(root, {
   placeholder: 'a\nb\na\nc', wrapIn: true, wrapOut: true, auto: true,
   actions: [
     { name: 'Remove duplicates', primary: true, run: t => [...new Set(t.split('\n'))].join('\n') },
     { name: 'Case-insensitive', run: t => { const seen = new Set(), out = []; t.split('\n').forEach(l => { const k = l.toLowerCase(); if (!seen.has(k)) { seen.add(k); out.push(l); } }); return out.join('\n'); } },
   ],
 }));
-T('text', 'sort-lines', 'Sort Lines', 'Alphabetical, numeric, length or shuffle.', root => ioTool(root, {
+T('text', 'sort-lines', 'Sort Lines', "Sort or shuffle a list, one item per line.", root => ioTool(root, {
   placeholder: 'banana\napple\ncherry', wrapIn: true, wrapOut: true,
   actions: [
     { name: 'A → Z', primary: true, run: t => t.split('\n').sort((a, b) => a.localeCompare(b)).join('\n') },
@@ -609,7 +609,7 @@ T('text', 'sort-lines', 'Sort Lines', 'Alphabetical, numeric, length or shuffle.
     { name: 'Shuffle', run: t => { const a = t.split('\n'); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a.join('\n'); } },
   ],
 }));
-T('text', 'reverse-text', 'Reverse Text', 'Reverse characters, words or lines.', root => ioTool(root, {
+T('text', 'reverse-text', 'Reverse Text', "Flip letters, words or lines.", root => ioTool(root, {
   placeholder: 'Hello World', wrapIn: true, wrapOut: true,
   actions: [
     { name: 'Reverse characters', primary: true, run: t => [...t].reverse().join('') },
@@ -617,7 +617,7 @@ T('text', 'reverse-text', 'Reverse Text', 'Reverse characters, words or lines.',
     { name: 'Reverse lines', run: t => t.split('\n').reverse().join('\n') },
   ],
 }));
-T('text', 'find-replace', 'Find & Replace', 'Replace text, with optional regex.', root => {
+T('text', 'find-replace', 'Find & Replace', "Replace text everywhere at once, with optional regex.", root => {
   root.innerHTML = `<div class="tool-body">
     <div class="field-row">
       <div class="field"><label>Find</label><input class="fld" id="ff" placeholder="find"></div>
@@ -638,35 +638,30 @@ T('text', 'find-replace', 'Find & Replace', 'Replace text, with optional regex.'
     catch (e) { $('#fres', root).value = '✕ ' + e.message; }
   };
 });
-T('text', 'remove-blank-lines', 'Remove Blank Lines', 'Strip empty / whitespace-only lines.', root => ioTool(root, {
+T('text', 'remove-blank-lines', 'Remove Blank Lines', "Delete empty lines, or keep just one between paragraphs.", root => ioTool(root, {
   placeholder: 'a\n\n\nb', wrapIn: true, wrapOut: true, auto: true,
   actions: [{ name: 'Remove blank lines', primary: true, run: t => t.split('\n').filter(l => l.trim()).join('\n') },
   { name: 'Collapse multiples', run: t => t.replace(/\n{3,}/g, '\n\n') }],
 }));
-T('text', 'text-cleaner', 'Text Cleaner', 'Trim lines, collapse spaces, tidy text.', root => ioTool(root, {
+T('text', 'text-cleaner', 'Text Cleaner', "Tidy up messy copied text in one step.", root => ioTool(root, {
   placeholder: '  messy   text  ', wrapIn: true, wrapOut: true, auto: true,
   actions: [{ name: 'Clean', primary: true, run: t => t.split('\n').map(l => l.replace(/\s+/g, ' ').trim()).join('\n').replace(/\n{3,}/g, '\n\n').trim() }],
 }));
-T('text', 'csv-to-json', 'CSV → JSON', 'Parse CSV into a JSON array of objects.', root => ioTool(root, {
+T('text', 'csv-to-json', 'CSV to JSON', "Turn a CSV with a header row into JSON.", root => ioTool(root, {
   placeholder: 'name,age\nAda,30', dlName: 'data.json', wrapIn: true,
   sample: 'name,city,age\nAda,NYC,30\nLinus,Helsinki,54',
   actions: [{ name: 'To JSON', primary: true, run: t => JSON.stringify(csvToJson(t), null, 2) }],
 }));
-T('text', 'json-to-csv-text', 'JSON → CSV', 'Convert JSON array of objects to CSV.', root => ioTool(root, {
-  placeholder: '[{"a":1}]', dlName: 'data.csv', wrapOut: true,
-  sample: '[{"name":"Ada","age":30},{"name":"Linus","age":54}]',
-  actions: [{ name: 'To CSV', primary: true, run: t => jsonToCsv(JSON.parse(t)) }],
-}));
-T('text', 'word-frequency', 'Word Frequency', 'Count how often each word appears.', root => ioTool(root, {
+T('text', 'word-frequency', 'Word Frequency', "Every word in your text, sorted by how often it appears.", root => ioTool(root, {
   placeholder: 'paste text…', wrapIn: true, wrapOut: true,
   actions: [{ name: 'Count words', primary: true, run: t => { const m = {}; (t.toLowerCase().match(/[a-z0-9']+/g) || []).forEach(w => m[w] = (m[w] || 0) + 1); return Object.entries(m).sort((a, b) => b[1] - a[1]).map(([w, c]) => `${c}\t${w}`).join('\n') || '(no words)'; } }],
 }));
-T('text', 'reading-time', 'Reading Time', 'Estimate reading & speaking time.', root => {
+T('text', 'reading-time', 'Reading Time', "How long your text takes to read or to say aloud.", root => {
   root.innerHTML = `<div class="tool-body"><textarea class="ta wrap" id="rtin" style="min-height:200px" placeholder="Paste your article…"></textarea><div id="rto" style="margin-top:16px"></div></div>`;
   const run = () => { const w = (($('#rtin', root).value).match(/\S+/g) || []).length; $('#rto', root).innerHTML = bigResult(stat(fmt(w, 0), 'Words', true), stat(Math.max(1, Math.ceil(w / 200)) + ' min', 'Reading @200wpm'), stat(Math.max(1, Math.ceil(w / 130)) + ' min', 'Speaking @130wpm')); };
   $('#rtin', root).addEventListener('input', run); run();
 });
-T('text', 'text-splitter', 'Text Splitter', 'Split text by a delimiter into lines.', root => {
+T('text', 'text-splitter', 'Text Splitter', "Break text into lines at any character you choose.", root => {
   root.innerHTML = `<div class="tool-body"><div class="field-row">
     <div class="field"><label>Delimiter</label><input class="fld" id="sdl" value=","></div>
     <div class="field"><label>Trim parts</label><input type="checkbox" id="strim" checked style="width:18px;height:18px;accent-color:var(--accent)"></div></div>
@@ -675,25 +670,25 @@ T('text', 'text-splitter', 'Text Splitter', 'Split text by a delimiter into line
   const run = () => { let d = $('#sdl', root).value || ','; let parts = $('#stin', root).value.split(d); if ($('#strim', root).checked) parts = parts.map(p => p.trim()).filter(p => p); $('#stout', root).value = parts.join('\n'); };
   ['sdl', 'stin', 'strim'].forEach(id => $('#' + id, root).addEventListener('input', run)); run();
 });
-T('text', 'remove-emojis', 'Remove Emojis', 'Strip emoji & pictographs from text.', root => ioTool(root, {
+T('text', 'remove-emojis', 'Remove Emojis', "Take the emoji out and keep the words.", root => ioTool(root, {
   placeholder: 'Hello 👋 world 🌍!', wrapIn: true, wrapOut: true, auto: true,
   actions: [{ name: 'Remove emojis', primary: true, run: t => t.replace(/[\p{Extended_Pictographic}\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F\u200D]/gu, '').replace(/\s{2,}/g, ' ') }],
 }));
-T('text', 'email-extractor', 'Email Extractor', 'Pull all email addresses from text.', root => ioTool(root, {
+T('text', 'email-extractor', 'Email Extractor', "Find every email address in a block of text.", root => ioTool(root, {
   placeholder: 'paste text containing emails…', wrapIn: true, wrapOut: true,
   actions: [{ name: 'Extract emails', primary: true, run: t => { const m = t.match(/[\w.+-]+@[\w-]+\.[\w.-]+/g) || []; return [...new Set(m)].join('\n') || '(none found)'; } }],
 }));
-T('text', 'url-extractor', 'URL Extractor', 'Pull all links from text.', root => ioTool(root, {
+T('text', 'url-extractor', 'URL Extractor', "List every web link found in a text.", root => ioTool(root, {
   placeholder: 'paste text containing links…', wrapIn: true, wrapOut: true,
   actions: [{ name: 'Extract URLs', primary: true, run: t => { const m = t.match(/\bhttps?:\/\/[^\s<>"')]+/gi) || []; return [...new Set(m)].join('\n') || '(none found)'; } }],
 }));
-T('text', 'phone-extractor', 'Phone Extractor', 'Pull phone numbers from text.', root => ioTool(root, {
+T('text', 'phone-extractor', 'Phone Extractor', "Find the phone numbers in any text.", root => ioTool(root, {
   placeholder: 'paste text containing numbers…', wrapIn: true, wrapOut: true,
   actions: [{ name: 'Extract phones', primary: true, run: t => { const m = (t.match(/\+?\d[\d\-\s().]{7,}\d/g) || []).filter(x => (x.replace(/\D/g, '').length >= 8)); return [...new Set(m.map(x => x.trim()))].join('\n') || '(none found)'; } }],
 }));
 
 /* ---------------- EVERYDAY ---------------- */
-T('everyday', 'password-generator', 'Password Generator', 'Strong random passwords.', root => calcTool(root, {
+T('everyday', 'password-generator', 'Password Generator', "Random passwords made in your browser, never sent anywhere.", root => calcTool(root, {
   button: 'Generate', button2: 'Regenerate',
   fields: [
     { id: 'len', label: 'Length', type: 'number', value: 16, min: 4, max: 128 },
@@ -712,7 +707,7 @@ function gen(v) {
   for (let i = 0; i < cnt; i++) { let p = ''; const r = crypto.getRandomValues(new Uint32Array(len)); for (let j = 0; j < len; j++) p += set[r[j] % set.length]; out.push(p); }
   return outBlock(out.join('\n'), 'pwout', 'passwords.txt');
 }
-T('everyday', 'lorem-ipsum', 'Lorem Ipsum', 'Placeholder paragraphs.', root => calcTool(root, {
+T('everyday', 'lorem-ipsum', 'Lorem Ipsum', "Placeholder paragraphs for layouts and mockups.", root => calcTool(root, {
   button: 'Generate',
   fields: [{ id: 'p', label: 'Paragraphs', type: 'number', value: 3, min: 1, max: 50 }, { id: 'len', label: 'Sentences each', type: 'number', value: 5, min: 1, max: 20 }],
   compute: v => {
@@ -724,7 +719,7 @@ T('everyday', 'lorem-ipsum', 'Lorem Ipsum', 'Placeholder paragraphs.', root => c
     return outBlock(out, 'loremout', 'lorem.txt', false);
   },
 }));
-T('everyday', 'random-number', 'Random Number', 'Random integers in a range.', root => calcTool(root, {
+T('everyday', 'random-number', 'Random Number', "Random whole numbers in any range, with an option for no repeats.", root => calcTool(root, {
   button: 'Generate',
   fields: [{ id: 'min', label: 'Min', value: 1 }, { id: 'max', label: 'Max', value: 100 }, { id: 'n', label: 'How many', value: 5, min: 1, max: 1000 }, { id: 'uniq', label: 'Unique', type: 'checkbox' }],
   compute: v => {
@@ -736,7 +731,7 @@ T('everyday', 'random-number', 'Random Number', 'Random integers in a range.', r
     return outBlock(out.join('\n'), 'rndout', 'numbers.txt');
   },
 }));
-T('everyday', 'age-calculator', 'Age Calculator', 'Exact age from a birth date.', root => calcTool(root, {
+T('everyday', 'age-calculator', 'Age Calculator', "Exact age today or on any date you choose.", root => calcTool(root, {
   button: 'Calculate age', auto: true,
   fields: [{ id: 'dob', label: 'Date of birth', type: 'date' }, { id: 'on', label: 'Age at date', type: 'date', hint: '(default today)' }],
   compute: v => {
@@ -753,7 +748,7 @@ T('everyday', 'age-calculator', 'Age Calculator', 'Exact age from a birth date.'
       kv([['Total days', fmt(days, 0)], ['Total weeks', fmt(Math.floor(days / 7), 0)], ['Total months', fmt(y * 12 + m, 0)], ['Next birthday', toNext + ' days']]);
   },
 }));
-T('everyday', 'percentage-calculator', 'Percentage Calculator', 'Common percentage questions.', root => calcTool(root, {
+T('everyday', 'percentage-calculator', 'Percentage Calculator', "Percent of a number, percent share, and percent change.", root => calcTool(root, {
   button: 'Calculate', auto: true,
   fields: [{ id: 'mode', label: 'Calculation', type: 'select', options: [['p_of', 'What is X% of Y'], ['is_what', 'X is what % of Y'], ['change', '% change from X to Y']] },
   { id: 'x', label: 'X', value: 20 }, { id: 'y', label: 'Y', value: 150 }],
@@ -764,7 +759,7 @@ T('everyday', 'percentage-calculator', 'Percentage Calculator', 'Common percenta
     if (!x) return errBox('X cannot be 0'); const ch = (y - x) / x * 100; return bigResult(stat((ch >= 0 ? '+' : '') + fmt(ch) + '%', `change ${x} → ${y}`, true));
   },
 }));
-T('everyday', 'unit-converter', 'Unit Converter', 'Length, weight & temperature.', root => {
+T('everyday', 'unit-converter', 'Unit Converter', "Convert length, weight and temperature units.", root => {
   const sets = {
     Length: { m: 1, km: 1000, cm: 0.01, mm: 0.001, mi: 1609.344, yd: 0.9144, ft: 0.3048, in: 0.0254 },
     Weight: { kg: 1, g: 0.001, mg: 1e-6, lb: 0.453592, oz: 0.0283495, ton: 1000 },
@@ -787,7 +782,7 @@ T('everyday', 'unit-converter', 'Unit Converter', 'Length, weight & temperature.
   ['uval', 'ufrom', 'uto'].forEach(id => $('#' + id, root).addEventListener('input', run));
   fillUnits();
 });
-T('everyday', 'date-calculator', 'Date Calculator', 'Difference between dates & add/subtract days.', root => calcTool(root, {
+T('everyday', 'date-calculator', 'Date Calculator', "Days between two dates, or a date plus or minus some days.", root => calcTool(root, {
   button: 'Calculate', auto: true,
   fields: [{ id: 'a', label: 'Start date', type: 'date' }, { id: 'b', label: 'End date', type: 'date' }, { id: 'add', label: 'Add days to start', type: 'number', value: 0 }],
   compute: v => {
@@ -799,7 +794,7 @@ T('everyday', 'date-calculator', 'Date Calculator', 'Difference between dates & 
     return html || '<p class="subtle">Add an end date or a day offset.</p>';
   },
 }));
-T('everyday', 'stopwatch', 'Stopwatch', 'Start, stop, lap.', root => {
+T('everyday', 'stopwatch', 'Stopwatch', "Start, stop and record laps.", root => {
   root.innerHTML = `<div class="tool-body"><div class="result" style="text-align:center;padding:40px">
     <div id="swt" style="font-family:var(--mono);font-size:54px;font-weight:600;letter-spacing:-.02em">00:00.00</div>
     <div class="row" style="justify-content:center;margin-top:20px"><button class="btn primary" id="swgo">Start</button><button class="btn" id="swlap">Lap</button><button class="btn" id="swrst">Reset</button></div></div>
@@ -812,7 +807,7 @@ T('everyday', 'stopwatch', 'Stopwatch', 'Start, stop, lap.', root => {
   $('#swrst', root).onclick = () => { cancelAnimationFrame(raf); raf = null; acc = 0; laps = []; $('#swt', root).textContent = '00:00.00'; $('#swlaps', root).innerHTML = ''; $('#swgo', root).textContent = 'Start'; $('#swgo', root).classList.add('primary'); };
   return () => cancelAnimationFrame(raf);
 });
-T('everyday', 'timer', 'Countdown Timer', 'Set a countdown with alarm.', root => {
+T('everyday', 'timer', 'Countdown Timer', "Set minutes and seconds, and hear a beep when time is up.", root => {
   root.innerHTML = `<div class="tool-body"><div class="field-row">
     <div class="field"><label>Minutes</label><input class="fld" type="number" id="tm" value="5" min="0"></div>
     <div class="field"><label>Seconds</label><input class="fld" type="number" id="ts" value="0" min="0" max="59"></div></div>
@@ -833,7 +828,7 @@ T('everyday', 'timer', 'Countdown Timer', 'Set a countdown with alarm.', root =>
   return () => clearInterval(iv);
 });
 function beep() { try { const a = new (window.AudioContext || window.webkitAudioContext)(); const o = a.createOscillator(), g = a.createGain(); o.connect(g); g.connect(a.destination); o.frequency.value = 880; g.gain.value = .2; o.start(); setTimeout(() => { o.stop(); a.close(); }, 500); } catch {} }
-T('everyday', 'pomodoro', 'Pomodoro Timer', 'Focus & break cycles.', root => {
+T('everyday', 'pomodoro', 'Pomodoro Timer', "Focus and break rounds, with a count of finished sessions.", root => {
   root.innerHTML = `<div class="tool-body"><div class="field-row">
     <div class="field"><label>Focus (min)</label><input class="fld" type="number" id="pf" value="25"></div>
     <div class="field"><label>Break (min)</label><input class="fld" type="number" id="pb" value="5"></div></div>
@@ -860,17 +855,30 @@ T('business', 'self-employment-tax-calculator', 'Self-Employment Tax Calculator'
 T('business', 'mileage-deduction-calculator', 'Mileage Deduction Calculator', '2026 IRS rates: 72.5¢ to June, 76¢ from July.', () => {});
 T('business', 'rental-property-calculator', 'Rental Property Calculator', 'Cash flow, depreciation and taxable income for US landlords.', () => {});
 T('business', 'reorder-point-calculator', 'Reorder Point Calculator', 'When to reorder stock, how much, and safety stock.', () => {});
-T('finance', 'emi', 'EMI Calculator', 'Loan equated monthly installment.', root => calcTool(root, {
+T('finance', 'gst-calculator', 'GST Calculator with CGST and SGST', 'Add or remove GST and see both halves of the tax.', () => {});
+T('image', 'passport-photo', 'Passport Size Photo Maker', 'Crop and lay out passport photos for printing.', () => {});
+T('pdf', 'image-to-pdf', 'JPG to PDF Converter', 'Photos to PDF with page size, fit and margin options.', () => {});
+T('pdf', 'pdf-to-word', 'PDF to Word Converter', 'Turn a PDF into an editable document.', () => {});
+T('pdf', 'pdf-form-maker', 'PDF Form Maker', 'Create a form and save it as PDF.', () => {});
+T('everyday', 'qr-generator', 'QR Code Generator', 'Create a QR code and download it.', () => {});
+T('everyday', 'resume-builder', 'Resume Builder', 'Fill in your details and download a resume.', () => {});
+T('everyday', 'aadhar-pan-helper', 'Aadhaar and PAN Form Helper', 'Help with filling Aadhaar and PAN card forms.', () => {});
+T('business', 'invoice-generator', 'Invoice Generator', 'Create an invoice and download it.', () => {});
+T('business', 'auto-repair-labor-rate-calculator', 'Auto Repair Labor Rate Calculator', 'Shop labor rate from wages, overhead and billable hours.', () => {});
+T('business', 'cleaning-price-calculator', 'Cleaning Service Price Calculator', 'Price a cleaning visit from labor, drive time and margin.', () => {});
+T('business', 'lawn-mowing-price-calculator', 'Lawn Mowing Price Calculator', 'Price per cut from lawn size, mower width and costs.', () => {});
+T('business', 'reseller-profit-calculator', 'Vinted, eBay and Depop Profit Calculator', 'UK and EU reseller profit after fees, postage and packaging.', () => {});
+T('finance', 'emi', 'EMI Calculator', "Monthly EMI, total interest and total repayment for any loan.", root => calcTool(root, {
   button: 'Calculate EMI', auto: true,
   fields: [{ id: 'p', label: 'Loan amount (₹)', value: 1000000 }, { id: 'r', label: 'Interest rate (% p.a.)', value: 9, step: '0.1' }, { id: 'n', label: 'Tenure (months)', value: 120 }],
   compute: v => { const P = num(v.p), r = num(v.r) / 1200, n = parseInt(v.n); if (!P || !n) return errBox('Enter amount & tenure'); const emi = r ? P * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1) : P / n; const tot = emi * n; return bigResult(stat(money(emi), 'Monthly EMI', true), stat(money(tot - P), 'Total interest'), stat(money(tot), 'Total payable')); },
 }));
-T('finance', 'sip', 'SIP Calculator', 'Mutual fund SIP future value.', root => calcTool(root, {
+T('finance', 'sip', 'SIP Calculator', "Estimate the final value of a monthly mutual fund SIP.", root => calcTool(root, {
   button: 'Calculate', auto: true,
   fields: [{ id: 'm', label: 'Monthly investment (₹)', value: 10000 }, { id: 'r', label: 'Expected return (% p.a.)', value: 12, step: '0.1' }, { id: 'y', label: 'Years', value: 10 }],
   compute: v => { const M = num(v.m), i = num(v.r) / 1200, n = num(v.y) * 12; if (!M || !n) return errBox('Enter investment & years'); const fv = i ? M * (Math.pow(1 + i, n) - 1) / i * (1 + i) : M * n; const inv = M * n; return bigResult(stat(money(fv), 'Future value', true), stat(money(inv), 'Invested'), stat(money(fv - inv), 'Est. returns')); },
 }));
-T('finance', 'fd', 'FD Calculator', 'Fixed deposit maturity (compound).', root => calcTool(root, {
+T('finance', 'fd', 'FD Calculator', "Maturity value and interest earned on a fixed deposit.", root => calcTool(root, {
   button: 'Calculate', auto: true,
   fields: [{ id: 'p', label: 'Principal (₹)', value: 100000 }, { id: 'r', label: 'Rate (% p.a.)', value: 7, step: '0.1' }, { id: 'y', label: 'Years', value: 5, step: '0.5' }, { id: 'n', label: 'Compounding', type: 'select', options: [['4', 'Quarterly'], ['12', 'Monthly'], ['2', 'Half-yearly'], ['1', 'Yearly']] }],
   compute: v => { const P = num(v.p), r = num(v.r) / 100, n = parseInt(v.n), t = num(v.y); if (!P) return errBox('Enter principal'); const A = P * Math.pow(1 + r / n, n * t); return bigResult(stat(money(A), 'Maturity value', true), stat(money(A - P), 'Interest earned')); },
@@ -881,42 +889,42 @@ T('finance', 'rd', 'RD Calculator', 'Recurring deposit maturity amount and inter
   compute: v => { const M = num(v.m), i = num(v.r) / 1200, n = parseInt(v.n); if (!M || !n) return errBox('Enter deposit & months'); const fv = i ? M * (Math.pow(1 + i, n) - 1) / i * (1 + i) : M * n; const inv = M * n; return bigResult(stat(money(fv), 'Maturity value', true), stat(money(inv), 'Deposited'), stat(money(fv - inv), 'Interest')); },
   note: 'Uses monthly compounding approximation.',
 }));
-T('finance', 'compound-interest', 'Compound Interest', 'Grow a principal over time.', root => calcTool(root, {
+T('finance', 'compound-interest', 'Compound Interest', "See how a one-time amount grows when interest earns interest.", root => calcTool(root, {
   button: 'Calculate', auto: true,
   fields: [{ id: 'p', label: 'Principal (₹)', value: 100000 }, { id: 'r', label: 'Rate (% p.a.)', value: 8, step: '0.1' }, { id: 't', label: 'Years', value: 10, step: '0.5' }, { id: 'n', label: 'Compounds/year', value: 1 }],
   compute: v => { const P = num(v.p), r = num(v.r) / 100, t = num(v.t), n = parseInt(v.n) || 1; const A = P * Math.pow(1 + r / n, n * t); return bigResult(stat(money(A), 'Final amount', true), stat(money(A - P), 'Interest')); },
 }));
-T('finance', 'simple-interest', 'Simple Interest', 'Flat interest on a principal.', root => calcTool(root, {
+T('finance', 'simple-interest', 'Simple Interest', "Interest and total amount on a principal at a flat yearly rate.", root => calcTool(root, {
   button: 'Calculate', auto: true,
   fields: [{ id: 'p', label: 'Principal (₹)', value: 100000 }, { id: 'r', label: 'Rate (% p.a.)', value: 8, step: '0.1' }, { id: 't', label: 'Years', value: 5, step: '0.5' }],
   compute: v => { const P = num(v.p), si = P * num(v.r) * num(v.t) / 100; return bigResult(stat(money(si), 'Interest', true), stat(money(P + si), 'Total amount')); },
 }));
-T('finance', 'gst', 'GST Calculator', 'Add or remove GST.', root => calcTool(root, {
+T('finance', 'gst', 'GST Inclusive / Exclusive Calculator', "Add GST to a base price, or find the base price hidden in an MRP.", root => calcTool(root, {
   button: 'Calculate', auto: true,
   fields: [{ id: 'amt', label: 'Amount (₹)', value: 1000 }, { id: 'rate', label: 'GST %', type: 'select', options: ['5', '18', '40', '3', '0.25', ['12', '12 (before 22 Sep 2025)'], ['28', '28 (before 22 Sep 2025)']] }, { id: 'mode', label: 'Mode', type: 'select', options: [['add', 'Add GST (exclusive)'], ['rem', 'Remove GST (inclusive)']] }],
   compute: v => { const a = num(v.amt), r = num(v.rate); if (v.mode === 'add') { const g = a * r / 100; return bigResult(stat(money(a), 'Base', false), stat(money(g), `GST ${r}%`, true), stat(money(a + g), 'Total')); } const base = a / (1 + r / 100); return bigResult(stat(money(base), 'Base', false), stat(money(a - base), `GST ${r}%`, true), stat(money(a), 'Total (incl.)')); },
 }));
-T('finance', 'discount', 'Discount Calculator', 'Final price after discount.', root => calcTool(root, {
+T('finance', 'discount', 'Discount Calculator', "Final price and savings after a percentage discount.", root => calcTool(root, {
   button: 'Calculate', auto: true,
   fields: [{ id: 'p', label: 'Original price (₹)', value: 2999 }, { id: 'd', label: 'Discount %', value: 25 }],
   compute: v => { const p = num(v.p), saved = p * num(v.d) / 100; return bigResult(stat(money(p - saved), 'You pay', true), stat(money(saved), 'You save')); },
 }));
-T('finance', 'roi', 'ROI Calculator', 'Return on investment.', root => calcTool(root, {
+T('finance', 'roi', 'ROI Calculator', "ROI percentage and net profit from money in and money out.", root => calcTool(root, {
   button: 'Calculate', auto: true,
   fields: [{ id: 'inv', label: 'Amount invested (₹)', value: 100000 }, { id: 'ret', label: 'Amount returned (₹)', value: 150000 }],
   compute: v => { const i = num(v.inv), r = num(v.ret); if (!i) return errBox('Enter investment'); return bigResult(stat(fmt((r - i) / i * 100) + '%', 'ROI', true), stat(money(r - i), 'Net profit')); },
 }));
-T('finance', 'cagr', 'CAGR Calculator', 'Compound annual growth rate.', root => calcTool(root, {
+T('finance', 'cagr', 'CAGR Calculator', "The steady yearly growth rate between two values.", root => calcTool(root, {
   button: 'Calculate', auto: true,
   fields: [{ id: 'b', label: 'Initial value (₹)', value: 100000 }, { id: 'e', label: 'Final value (₹)', value: 200000 }, { id: 'y', label: 'Years', value: 5, step: '0.5' }],
   compute: v => { const b = num(v.b), e = num(v.e), y = num(v.y); if (!b || !y) return errBox('Enter values & years'); const c = (Math.pow(e / b, 1 / y) - 1) * 100; return bigResult(stat(fmt(c) + '%', 'CAGR', true), stat(money(e - b), 'Total gain')); },
 }));
-T('finance', 'breakeven', 'Break-even Calculator', 'Units needed to break even.', root => calcTool(root, {
+T('finance', 'breakeven', 'Break-even Calculator', "How many units you need to sell before you make a profit.", root => calcTool(root, {
   button: 'Calculate', auto: true,
   fields: [{ id: 'fc', label: 'Fixed costs (₹)', value: 100000 }, { id: 'price', label: 'Price per unit (₹)', value: 500 }, { id: 'vc', label: 'Variable cost / unit (₹)', value: 200 }],
   compute: v => { const m = num(v.price) - num(v.vc); if (m <= 0) return errBox('Price must exceed variable cost'); const u = num(v.fc) / m; return bigResult(stat(fmt(Math.ceil(u), 0), 'Break-even units', true), stat(money(Math.ceil(u) * num(v.price)), 'Break-even revenue')); },
 }));
-T('finance', 'margin', 'Margin Calculator', 'Profit, margin & markup.', root => calcTool(root, {
+T('finance', 'margin', 'Margin Calculator', "Profit, margin and markup from cost and selling price.", root => calcTool(root, {
   button: 'Calculate', auto: true,
   fields: [{ id: 'cost', label: 'Cost (₹)', value: 800 }, { id: 'price', label: 'Selling price (₹)', value: 1000 }],
   compute: v => { const c = num(v.cost), p = num(v.price), profit = p - c; if (!p) return errBox('Enter price'); return bigResult(stat(money(profit), 'Profit', true), stat(fmt(profit / p * 100) + '%', 'Margin'), stat(c ? fmt(profit / c * 100) + '%' : '—', 'Markup')); },
@@ -997,34 +1005,34 @@ T('finance', 'income-tax-calculator', 'Income Tax Calculator (Old vs New Regime)
     );
   },
 }));
-T('finance', 'salary', 'Salary Converter', 'Hourly ⇄ daily ⇄ monthly ⇄ yearly.', root => calcTool(root, {
+T('finance', 'salary', 'Salary Converter', "Turn an hourly rate into daily, weekly, monthly and yearly pay.", root => calcTool(root, {
   button: 'Convert', auto: true,
   fields: [{ id: 'rate', label: 'Hourly rate (₹)', value: 500 }, { id: 'hpd', label: 'Hours / day', value: 8 }, { id: 'dpw', label: 'Days / week', value: 5 }],
   compute: v => { const r = num(v.rate), h = num(v.hpd), d = num(v.dpw); const wk = r * h * d, yr = wk * 52; return bigResult(stat(money(r * h), 'Daily', true), stat(money(wk), 'Weekly'), stat(money(yr / 12), 'Monthly'), stat(money(yr), 'Yearly')); },
 }));
 
 /* ---------------- STUDENT ---------------- */
-T('student', 'cgpa', 'CGPA Calculator', 'Weighted CGPA from semesters.', root => calcTool(root, {
+T('student', 'cgpa', 'CGPA Calculator', "Credit-weighted CGPA from your semester results.", root => calcTool(root, {
   button: 'Calculate CGPA', auto: true,
   fields: [{ id: 'rows', label: 'One per line: GPA, credits', type: 'textarea', value: '8.5, 20\n9.0, 22\n7.8, 18' }],
   compute: v => { let tc = 0, tp = 0; v.rows.split('\n').forEach(l => { if (!l.trim()) return; const [g, c] = l.split(',').map(num); tp += g * c; tc += c; }); if (!tc) return errBox('Enter at least one GPA, credits line'); return bigResult(stat(fmt(tp / tc, 2), 'CGPA', true), stat(fmt(tc, 0), 'Total credits')); },
 }));
-T('student', 'gpa', 'GPA Calculator', 'GPA from grades (4.0 scale).', root => calcTool(root, {
+T('student', 'gpa', 'GPA Calculator', "GPA from letter grades and credit hours.", root => calcTool(root, {
   button: 'Calculate GPA', auto: true,
   fields: [{ id: 'rows', label: 'One per line: credits, grade (A/A-/B+…)', type: 'textarea', value: '3, A\n4, B+\n3, A-\n2, B' }],
   compute: v => { const map = { 'A+': 4, A: 4, 'A-': 3.7, 'B+': 3.3, B: 3, 'B-': 2.7, 'C+': 2.3, C: 2, 'C-': 1.7, D: 1, F: 0 }; let tc = 0, tp = 0; for (const l of v.rows.split('\n')) { if (!l.trim()) continue; const [c, g] = l.split(','); const cr = num(c), gp = map[(g || '').trim().toUpperCase()]; if (gp == null) return errBox('Unknown grade: ' + g); tp += gp * cr; tc += cr; } if (!tc) return errBox('Enter credits & grades'); return bigResult(stat(fmt(tp / tc, 2), 'GPA', true), stat(fmt(tc, 0), 'Credits')); },
 }));
-T('student', 'cgpa-to-percent', 'CGPA → Percentage', 'Convert CGPA to % (×9.5).', root => calcTool(root, {
+T('student', 'cgpa-to-percent', 'CGPA to Percentage', "Convert CGPA to a percentage with a multiplier you can change.", root => calcTool(root, {
   button: 'Convert', auto: true,
   fields: [{ id: 'cgpa', label: 'CGPA', value: 8.4, step: '0.01' }, { id: 'mul', label: 'Multiplier', value: 9.5, step: '0.1', hint: '(CBSE uses 9.5)' }],
   compute: v => bigResult(stat(fmt(num(v.cgpa) * num(v.mul)) + '%', 'Percentage', true)),
 }));
-T('student', 'attendance', 'Attendance Calculator', 'Your % and classes you can skip.', root => calcTool(root, {
+T('student', 'attendance', 'Attendance Calculator', "Your attendance percentage, and how many classes you can skip or must attend.", root => calcTool(root, {
   button: 'Calculate', auto: true,
   fields: [{ id: 'att', label: 'Classes attended', value: 42 }, { id: 'tot', label: 'Total classes', value: 50 }, { id: 'req', label: 'Required %', value: 75 }],
   compute: v => { const a = num(v.att), t = num(v.tot), req = num(v.req); if (!t) return errBox('Enter total classes'); const pct = a / t * 100; let msg; if (pct >= req) { const canSkip = Math.floor((a * 100 - req * t) / req); msg = stat(canSkip, 'Can skip', true); } else { const need = Math.ceil((req * t - a * 100) / (100 - req)); msg = stat(need, 'Must attend', true); } return bigResult(stat(fmt(pct) + '%', 'Attendance', pct >= req), msg); },
 }));
-T('student', 'marks', 'Marks / Grade Calculator', 'Total, percentage & grade.', root => calcTool(root, {
+T('student', 'marks', 'Marks / Grade Calculator', "Total marks, percentage and grade from all your subjects.", root => calcTool(root, {
   button: 'Calculate', auto: true,
   fields: [{ id: 'rows', label: 'One per line: obtained, total', type: 'textarea', value: '82, 100\n74, 100\n91, 100\n68, 100' }],
   compute: v => { let ob = 0, mx = 0; for (const l of v.rows.split('\n')) { if (!l.trim()) continue; const [o, m] = l.split(',').map(num); ob += o; mx += m; } if (!mx) return errBox('Enter marks'); const p = ob / mx * 100; const g = p >= 90 ? 'A+' : p >= 80 ? 'A' : p >= 70 ? 'B' : p >= 60 ? 'C' : p >= 40 ? 'D' : 'F'; return bigResult(stat(fmt(ob, 0) + '/' + fmt(mx, 0), 'Total', false), stat(fmt(p) + '%', 'Percentage', true), stat(g, 'Grade')); },
@@ -2338,51 +2346,51 @@ T('student', 'physics-formulas', 'Physics Formula Reference', 'Searchable refere
 
 
 /* ---------------- SEO & WEB ---------------- */
-T('seo', 'meta-tags', 'Meta Tag Generator', 'Title, description & viewport tags.', root => calcTool(root, {
+T('seo', 'meta-tags', 'Meta Tag Generator', "Create the basic meta tags for a web page.", root => calcTool(root, {
   button: 'Generate', auto: true,
   fields: [{ id: 'title', label: 'Page title', type: 'text', value: 'My Awesome Page' }, { id: 'desc', label: 'Description', type: 'text', value: 'A short, compelling description under 160 chars.' }, { id: 'kw', label: 'Keywords (comma)', type: 'text', value: 'tools, free, online' }, { id: 'author', label: 'Author', type: 'text', value: '' }],
   compute: v => { const t = [`<title>${esc(v.title)}</title>`, `<meta name="description" content="${esc(v.desc)}">`]; if (v.kw) t.push(`<meta name="keywords" content="${esc(v.kw)}">`); if (v.author) t.push(`<meta name="author" content="${esc(v.author)}">`); t.push('<meta name="viewport" content="width=device-width, initial-scale=1.0">', '<meta charset="UTF-8">'); return outBlock(t.join('\n'), 'metaout', 'meta.html', false); },
 }));
-T('seo', 'open-graph', 'Open Graph Generator', 'Facebook / LinkedIn og: tags.', root => calcTool(root, {
+T('seo', 'open-graph', 'Open Graph Generator', "Create the tags that control how a shared link looks.", root => calcTool(root, {
   button: 'Generate', auto: true,
   fields: [{ id: 'title', label: 'og:title', type: 'text', value: 'My Awesome Page' }, { id: 'desc', label: 'og:description', type: 'text', value: 'Short description for social shares.' }, { id: 'url', label: 'og:url', type: 'text', value: 'https://example.com' }, { id: 'img', label: 'og:image', type: 'text', value: 'https://example.com/cover.jpg' }, { id: 'type', label: 'og:type', type: 'select', options: ['website', 'article', 'product'] }],
   compute: v => outBlock([`<meta property="og:title" content="${esc(v.title)}">`, `<meta property="og:description" content="${esc(v.desc)}">`, `<meta property="og:type" content="${v.type}">`, `<meta property="og:url" content="${esc(v.url)}">`, `<meta property="og:image" content="${esc(v.img)}">`].join('\n'), 'ogout', 'og.html', false),
 }));
-T('seo', 'twitter-card', 'Twitter Card Generator', 'twitter: meta tags.', root => calcTool(root, {
+T('seo', 'twitter-card', 'Twitter Card Generator', "Create the tags for link previews on X.", root => calcTool(root, {
   button: 'Generate', auto: true,
   fields: [{ id: 'card', label: 'Card type', type: 'select', options: ['summary_large_image', 'summary'] }, { id: 'title', label: 'Title', type: 'text', value: 'My Awesome Page' }, { id: 'desc', label: 'Description', type: 'text', value: 'Short description.' }, { id: 'img', label: 'Image URL', type: 'text', value: 'https://example.com/cover.jpg' }, { id: 'site', label: '@site', type: 'text', value: '@mysite' }],
   compute: v => outBlock([`<meta name="twitter:card" content="${v.card}">`, `<meta name="twitter:title" content="${esc(v.title)}">`, `<meta name="twitter:description" content="${esc(v.desc)}">`, `<meta name="twitter:image" content="${esc(v.img)}">`, `<meta name="twitter:site" content="${esc(v.site)}">`].join('\n'), 'twout', 'twitter.html', false),
 }));
-T('seo', 'robots-txt', 'Robots.txt Generator', 'Build a robots.txt file.', root => calcTool(root, {
+T('seo', 'robots-txt', 'Robots.txt Generator', "Build a robots.txt file for your site.", root => calcTool(root, {
   button: 'Generate', auto: true,
   fields: [{ id: 'agent', label: 'User-agent', type: 'text', value: '*' }, { id: 'allow', label: 'Allow (one per line)', type: 'textarea', value: '/' }, { id: 'disallow', label: 'Disallow (one per line)', type: 'textarea', value: '/admin\n/private' }, { id: 'sitemap', label: 'Sitemap URL', type: 'text', value: 'https://example.com/sitemap.xml' }],
   compute: v => { let o = `User-agent: ${v.agent || '*'}\n`; v.allow.split('\n').filter(x => x.trim()).forEach(p => o += `Allow: ${p.trim()}\n`); v.disallow.split('\n').filter(x => x.trim()).forEach(p => o += `Disallow: ${p.trim()}\n`); if (v.sitemap) o += `\nSitemap: ${v.sitemap}\n`; return outBlock(o, 'robout', 'robots.txt', false); },
 }));
-T('seo', 'slug', 'Slug Generator', 'URL-friendly slugs.', root => ioTool(root, {
+T('seo', 'slug', 'Slug Generator', "Turn titles into clean, readable URL slugs.", root => ioTool(root, {
   placeholder: 'My Great Blog Post! (2024)', wrapIn: true, wrapOut: true, auto: true,
   actions: [{ name: 'Make slug', primary: true, run: t => t.split('\n').map(l => l.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')).join('\n') }],
 }));
-T('seo', 'utm-builder', 'UTM Builder', 'Tag campaign URLs.', root => calcTool(root, {
+T('seo', 'utm-builder', 'UTM Builder', "Tag your links so analytics shows where visitors came from.", root => calcTool(root, {
   button: 'Build URL', auto: true,
   fields: [{ id: 'url', label: 'Website URL', type: 'text', value: 'https://example.com' }, { id: 'source', label: 'utm_source', type: 'text', value: 'newsletter' }, { id: 'medium', label: 'utm_medium', type: 'text', value: 'email' }, { id: 'campaign', label: 'utm_campaign', type: 'text', value: 'spring_sale' }, { id: 'term', label: 'utm_term', type: 'text', value: '' }, { id: 'content', label: 'utm_content', type: 'text', value: '' }],
   compute: v => { if (!v.url) return errBox('Enter a URL'); const p = new URLSearchParams(); [['utm_source', v.source], ['utm_medium', v.medium], ['utm_campaign', v.campaign], ['utm_term', v.term], ['utm_content', v.content]].forEach(([k, val]) => { if (val) p.set(k, val); }); return outBlock(v.url + (v.url.includes('?') ? '&' : '?') + p.toString(), 'utmout', 'utm.txt', false); },
 }));
-T('seo', 'keyword-density', 'Keyword Density', 'Top words & their density.', root => ioTool(root, {
+T('seo', 'keyword-density', 'Keyword Density', "The top 25 words in your text, with counts and percentages.", root => ioTool(root, {
   placeholder: 'Paste your content…', wrapIn: true, wrapOut: true,
   actions: [{ name: 'Analyze', primary: true, run: t => { const words = t.toLowerCase().match(/[a-z0-9']+/g) || []; const total = words.length; if (!total) return '(no words)'; const m = {}; words.forEach(w => m[w] = (m[w] || 0) + 1); return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 25).map(([w, c]) => `${(c / total * 100).toFixed(2)}%\t${c}\t${w}`).join('\n'); } }],
   note: 'Columns: density · count · word (top 25).',
 }));
-T('seo', 'faq-schema', 'FAQ Schema', 'FAQPage JSON-LD structured data.', root => calcTool(root, {
+T('seo', 'faq-schema', 'FAQ Schema', "Create FAQPage JSON-LD from your questions and answers.", root => calcTool(root, {
   button: 'Generate', auto: true,
   fields: [{ id: 'rows', label: 'One Q&A per block. Line 1 = question, line 2 = answer, blank line between', type: 'textarea', value: 'What is your return policy?\nReturns accepted within 30 days.\n\nDo you ship internationally?\nYes, we ship worldwide.' }],
   compute: v => { const blocks = v.rows.split(/\n\s*\n/).map(b => b.split('\n')).filter(b => b[0] && b[0].trim()); const data = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: blocks.map(b => ({ '@type': 'Question', name: b[0].trim(), acceptedAnswer: { '@type': 'Answer', text: (b.slice(1).join(' ')).trim() } })) }; return outBlock('<script type="application/ld+json">\n' + JSON.stringify(data, null, 2) + '\n</' + 'script>', 'faqout', 'faq-schema.html', false); },
 }));
-T('seo', 'article-schema', 'Article Schema', 'Article JSON-LD structured data.', root => calcTool(root, {
+T('seo', 'article-schema', 'Article Schema', "Create Article JSON-LD for a blog post or news story.", root => calcTool(root, {
   button: 'Generate', auto: true,
   fields: [{ id: 'headline', label: 'Headline', type: 'text', value: 'How to use FreeToolHub' }, { id: 'author', label: 'Author', type: 'text', value: 'Jane Doe' }, { id: 'date', label: 'Published date', type: 'date' }, { id: 'img', label: 'Image URL', type: 'text', value: 'https://example.com/cover.jpg' }],
   compute: v => { const data = { '@context': 'https://schema.org', '@type': 'Article', headline: v.headline, image: [v.img], author: { '@type': 'Person', name: v.author }, datePublished: v.date || new Date().toISOString().slice(0, 10) }; return outBlock('<script type="application/ld+json">\n' + JSON.stringify(data, null, 2) + '\n</' + 'script>', 'artout', 'article-schema.html', false); },
 }));
-T('seo', 'product-schema', 'Product Schema', 'Product JSON-LD with offer.', root => calcTool(root, {
+T('seo', 'product-schema', 'Product Schema', "Create Product JSON-LD with price and currency.", root => calcTool(root, {
   button: 'Generate', auto: true,
   fields: [{ id: 'name', label: 'Product name', type: 'text', value: 'Wireless Headphones' }, { id: 'desc', label: 'Description', type: 'text', value: 'Noise-cancelling over-ear headphones.' }, { id: 'price', label: 'Price', type: 'text', value: '4999' }, { id: 'cur', label: 'Currency', type: 'text', value: 'INR' }, { id: 'img', label: 'Image URL', type: 'text', value: 'https://example.com/p.jpg' }],
   compute: v => { const data = { '@context': 'https://schema.org', '@type': 'Product', name: v.name, description: v.desc, image: v.img, offers: { '@type': 'Offer', price: v.price, priceCurrency: v.cur, availability: 'https://schema.org/InStock' } }; return outBlock('<script type="application/ld+json">\n' + JSON.stringify(data, null, 2) + '\n</' + 'script>', 'prodout', 'product-schema.html', false); },
@@ -2549,7 +2557,7 @@ function imageTool(root, cfg) {
   $('#dl', root).onclick = () => lastBlob ? download(lastBlob, lastName) : toast('Process first');
   $('#again', root).onclick = () => { $('#pick', root).style.display = 'block'; ed.style.display = 'none'; curImg = null; };
 }
-T('image', 'image-resize', 'Image Resizer', 'Resize to exact pixels.', root => imageTool(root, {
+T('image', 'image-resize', 'Image Resizer', "Resize an image to exact pixels, on your own device.", root => imageTool(root, {
   button: 'Resize',
   controls: `<div class="field"><label>Width (px)</label><input class="fld" id="iw" type="number"></div>
     <div class="field"><label>Height (px)</label><input class="fld" id="ih" type="number"></div>
@@ -2559,7 +2567,7 @@ T('image', 'image-resize', 'Image Resizer', 'Resize to exact pixels.', root => i
   draw: (img, c, o) => { c.width = o.w || img.naturalWidth; c.height = o.h || img.naturalHeight; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); },
   name: f => 'resized-' + f.name.replace(/\.\w+$/, '') + '.png',
 }));
-T('image', 'image-compress', 'Image Compressor', 'Shrink JPG/WEBP file size.', root => imageTool(root, {
+T('image', 'image-compress', 'Image Compressor', "Shrink photos with a quality slider and see the result first.", root => imageTool(root, {
   button: 'Compress',
   controls: `<div class="field"><label>Quality <span class="hint" id="qv">80%</span></label><input type="range" id="iq" min="10" max="100" value="80" style="width:100%;accent-color:var(--accent)"></div>
     <div class="field"><label>Format</label><select class="fld" id="ifmt"><option value="image/jpeg">JPEG</option><option value="image/webp">WEBP</option></select></div>`,
@@ -2643,14 +2651,14 @@ T('image', 'compress-to-kb', 'Compress Image to Exact KB', 'Shrink a photo or si
     name: (f, o) => kind + '-' + o.kb + 'kb-' + f.name.replace(/\.\w+$/, '') + '.jpg',
   });
 });
-T('image', 'image-convert', 'Image Format Converter', 'PNG ⇄ JPG ⇄ WEBP.', root => imageTool(root, {
+T('image', 'image-convert', 'Image Format Converter', "Convert between PNG, JPG and WebP without uploading.", root => imageTool(root, {
   button: 'Convert',
   controls: `<div class="field"><label>Convert to</label><select class="fld" id="cfmt"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WEBP</option></select></div>`,
   read: root => ({ mime: $('#cfmt', root).value, quality: 0.92 }),
   draw: (img, c, o) => { c.width = img.naturalWidth; c.height = img.naturalHeight; const x = c.getContext('2d'); if (o.mime === 'image/jpeg') { x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); } x.drawImage(img, 0, 0); },
   name: (f, o) => f.name.replace(/\.\w+$/, '') + (o.mime === 'image/png' ? '.png' : o.mime === 'image/webp' ? '.webp' : '.jpg'),
 }));
-T('image', 'image-rotate-flip', 'Rotate & Flip', 'Rotate 90° steps and mirror.', root => imageTool(root, {
+T('image', 'image-rotate-flip', 'Rotate & Flip', "Turn a photo the right way up, or mirror it.", root => imageTool(root, {
   button: 'Apply',
   controls: `<div class="field"><label>Rotate</label><select class="fld" id="rdeg"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></div>
     <div class="field"><label>Flip</label><select class="fld" id="rflip"><option value="none">None</option><option value="h">Horizontal</option><option value="v">Vertical</option></select></div>`,
@@ -2658,14 +2666,14 @@ T('image', 'image-rotate-flip', 'Rotate & Flip', 'Rotate 90° steps and mirror.'
   draw: (img, c, o) => { const w = img.naturalWidth, h = img.naturalHeight, r = o.deg % 180 !== 0; c.width = r ? h : w; c.height = r ? w : h; const x = c.getContext('2d'); x.translate(c.width / 2, c.height / 2); x.rotate(o.deg * Math.PI / 180); x.scale(o.flip === 'h' ? -1 : 1, o.flip === 'v' ? -1 : 1); x.drawImage(img, -w / 2, -h / 2); },
   name: f => 'edited-' + f.name.replace(/\.\w+$/, '') + '.png',
 }));
-T('image', 'image-grayscale', 'Grayscale & Filters', 'Grayscale, sepia, invert, blur.', root => imageTool(root, {
+T('image', 'image-grayscale', 'Grayscale & Filters', "Grayscale, sepia, invert, blur, contrast and brightness filters.", root => imageTool(root, {
   button: 'Apply',
   controls: `<div class="field"><label>Filter</label><select class="fld" id="gfx"><option value="grayscale(1)">Grayscale</option><option value="sepia(1)">Sepia</option><option value="invert(1)">Invert</option><option value="blur(4px)">Blur</option><option value="contrast(1.4)">High contrast</option><option value="brightness(1.3)">Brighten</option></select></div>`,
   read: root => ({ fx: $('#gfx', root).value }),
   draw: (img, c, o) => { c.width = img.naturalWidth; c.height = img.naturalHeight; const x = c.getContext('2d'); x.filter = o.fx; x.drawImage(img, 0, 0); },
   name: f => 'filtered-' + f.name.replace(/\.\w+$/, '') + '.png',
 }));
-T('image', 'image-base64', 'Image → Base64', 'Encode an image as a data URI.', root => imageTool(root, {
+T('image', 'image-base64', 'Image to Base64', "Encode an image as a data URI for HTML or CSS.", root => imageTool(root, {
   button: 'Encode', extra: true,
   draw: (img, c) => { c.width = img.naturalWidth; c.height = img.naturalHeight; c.getContext('2d').drawImage(img, 0, 0); },
   afterBlob: (root, blob, canvas) => { const url = canvas.toDataURL('image/png'); $('#extra', root).innerHTML = `<div style="margin-top:16px">${outBlock(url, 'b64out', 'image-base64.txt', false)}</div>`; },
@@ -3079,7 +3087,7 @@ T('pdf', 'pdf-metadata', 'PDF Metadata Viewer', 'View page count, title, author 
   dz.ondrop = e => { e.preventDefault(); dz.classList.remove('drag'); e.dataTransfer.files[0] && loadFile(e.dataTransfer.files[0]); };
 });
 
-T('pdf', 'images-to-pdf', 'Images to PDF', 'Convert JPG/PNG images into a single PDF.', root => {
+T('pdf', 'images-to-pdf', 'Combine Images into PDF', 'Convert JPG/PNG images into a single PDF.', root => {
   root.innerHTML = `<div class="tool-body">
     <div class="dropzone" id="i2p-dz">⬆ Click or drop images here<br><span class="subtle">JPG · PNG · WEBP · Multiple files OK</span></div>
     <input type="file" id="i2p-fi" accept="image/*" multiple hidden>
@@ -3239,19 +3247,18 @@ function filterCat(cat) {
 }
 
 function buildHome() {
-  document.title = 'FreeToolHub — 81 Free Online Tools. No Login.';
   view.innerHTML = `
     <div class="home-wrap"><div class="home-hero anim-fade">
       <canvas id="hero-canvas"></canvas>
       <div class="hero-content">
-        <div class="hero-badge"><span class="hero-dot"></span> 100% Free &nbsp;·&nbsp; No Login &nbsp;·&nbsp; Works Offline</div>
-        <h1>Every tool you need,<br><span class="hl">always free.</span></h1>
+        <div class="hero-badge"><span class="hero-dot"></span> 100% Free &nbsp;·&nbsp; No Login &nbsp;·&nbsp; Runs in Your Browser</div>
+        <h1>Free online tools,<br><span class="hl">no login needed.</span></h1>
         <p>A fast, private collection of <strong>${TOOLS.length} tools</strong> — developer, text, finance, SEO &amp; image. Nothing is uploaded. Everything runs locally in your browser.</p>
         <div class="home-search-wrap">
           <span class="home-search-icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           </span>
-          <input id="home-search" type="search" placeholder="Search 81 tools..." autocomplete="off" spellcheck="false">
+          <input id="home-search" type="search" placeholder="Search tools..." autocomplete="off" spellcheck="false">
           <span class="home-search-kbd">⌘K</span><span id="search-count" style="position:absolute;right:60px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--muted);font-weight:600;"></span>
         </div>
         <div class="hero-stats">
@@ -3293,7 +3300,7 @@ function buildHome() {
           </svg>
           <span>FreeToolHub</span>
         </div>
-        <p class="home-footer-desc">100+ free browser-based tools. No login, no data collection, works offline.</p>
+        <p class="home-footer-desc">Free browser-based tools for students, developers and small businesses. No login.</p>
         <div class="home-footer-links">
           <a href="/blog">Guides</a>
           <a href="/embed">Embed widget</a>
@@ -3302,7 +3309,7 @@ function buildHome() {
           <a href="/terms">Terms of Service</a>
           <a href="mailto:hello@freetoolhub.app">Contact</a>
         </div>
-        <div class="home-footer-copy">© 2025 FreeToolHub.app · All tools free forever</div>
+        <div class="home-footer-copy">© 2025–2026 FreeToolHub.app · All tools free forever</div>
       </div>
     </footer>`;
 }
@@ -3353,8 +3360,7 @@ function buildTool(id) {
   const tool = byId(id);
   if (!tool) { view.innerHTML = `<div class="home-cat-grid"><div class="empty-note">Tool not found. <a href="${homeHref()}">Go home</a>.</div></div>`; return; }
   const cat = CATS.find(c => c.id === tool.cat);
-  // pages that ship their own hand-written <title> mark it with <meta name="ft-keep-title"> so JS does not overwrite it
-  if (!document.querySelector('meta[name="ft-keep-title"]')) document.title = tool.name + ' — Free Online Tool | FreeToolHub';
+  // each page ships its own <title>; JS must not overwrite it, because Google indexes the rendered title
   /* a page may override the visible heading/blurb with <body data-h1 data-desc> (used by the size-specific compressor pages) */
   const headText = document.body.dataset.h1 || tool.name, headDesc = document.body.dataset.desc || tool.desc;
   view.innerHTML = `<div class="tool-view-wrap"><div class="tool-head"><h1>${esc(headText)}</h1><p>${esc(headDesc)}</p></div><div id="tool-mount"></div></div>`;

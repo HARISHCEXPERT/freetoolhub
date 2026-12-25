@@ -6,6 +6,11 @@
       "source": "/tools/image-compressor",
       "destination": "/tools/image-compress",
       "permanent": true
+    },
+    {
+      "source": "/tools/json-to-csv-text",
+      "destination": "/tools/json-to-csv",
+      "permanent": true
     }
   ]
 }

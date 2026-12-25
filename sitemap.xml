@@ -2,833 +2,626 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://freetoolhub.app/</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://freetoolhub.app/about</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-11-22</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/blog</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/embed</loc>
+    <lastmod>2026-11-22</lastmod>
   </url>
   <url>
     <loc>https://freetoolhub.app/privacy</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <lastmod>2026-11-22</lastmod>
   </url>
   <url>
     <loc>https://freetoolhub.app/terms</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <lastmod>2026-11-22</lastmod>
   </url>
   <url>
-    <loc>https://freetoolhub.app/tools/age-calculator</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://freetoolhub.app/blog/balance-chemical-equations</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
-    <loc>https://freetoolhub.app/tools/article-schema</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/attendance</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/base64</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/breakeven</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/cagr</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/case-converter</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/cgpa-to-percent</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/cgpa</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/char-counter</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/color-converter</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/compound-interest</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/csv-to-json</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/date-calculator</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/discount</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/email-extractor</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/emi</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/faq-schema</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/fd</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/find-replace</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/gpa</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/gst</loc>
+    <loc>https://freetoolhub.app/blog/cm-kamal-yojana-up-status-check</loc>
     <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://freetoolhub.app/tools/hash-generator</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://freetoolhub.app/blog/how-to-calculate-molar-mass</loc>
+    <lastmod>2026-11-22</lastmod>
   </url>
   <url>
-    <loc>https://freetoolhub.app/tools/html-escape</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://freetoolhub.app/blog/jee-main-2027-photo-signature-size</loc>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
-    <loc>https://freetoolhub.app/tools/image-base64</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://freetoolhub.app/blog/jpeg-xl-jxl-chrome-firefox</loc>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
-    <loc>https://freetoolhub.app/tools/image-compress</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://freetoolhub.app/blog/passport-photo-size-india</loc>
+    <lastmod>2026-11-22</lastmod>
   </url>
   <url>
-    <loc>https://freetoolhub.app/tools/image-convert</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://freetoolhub.app/blog/photo-signature-rejected-fixes</loc>
+    <lastmod>2026-11-22</lastmod>
   </url>
   <url>
-    <loc>https://freetoolhub.app/tools/image-grayscale</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://freetoolhub.app/blog/ssc-cgl-signature-size</loc>
+    <lastmod>2026-11-22</lastmod>
   </url>
   <url>
-    <loc>https://freetoolhub.app/tools/image-resize</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/image-rotate-flip</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/json-diff</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/json-formatter</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/json-minifier</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/json-to-csv-text</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/json-to-csv</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/json-to-xml</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/json-validator</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/jwt-decoder</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/keyword-density</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/lorem-ipsum</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/margin</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/markdown-preview</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/marks</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/meta-tags</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/open-graph</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/password-generator</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/percentage-calculator</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/phone-extractor</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/pomodoro</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/product-schema</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/random-number</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/rd</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/reading-time</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/regex-tester</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/remove-blank-lines</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/remove-duplicate-lines</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/remove-emojis</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/reverse-text</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/robots-txt</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/roi</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/salary</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/simple-interest</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/sip</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/slug</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/sort-lines</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/sql-formatter</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/stopwatch</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/text-cleaner</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/text-splitter</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/timer</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/twitter-card</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/unit-converter</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/unix-timestamp</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/url-encode</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/url-extractor</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/utm-builder</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/uuid</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/word-counter</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/word-frequency</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/xml-formatter</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/yaml-to-json</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://freetoolhub.app/blog/upsc-photo-signature-size</loc>
+    <lastmod>2026-11-22</lastmod>
   </url>
   <url>
     <loc>https://freetoolhub.app/tools/aadhar-pan-helper</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/age-calculator</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/article-schema</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/attendance</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/auto-repair-labor-rate-calculator</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://freetoolhub.app/tools/base-converter</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/base64</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://freetoolhub.app/tools/binomial-expand</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/breakeven</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/cagr</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/case-converter</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/cgpa</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/cgpa-to-percent</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/char-counter</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://freetoolhub.app/tools/chem-balancer</loc>
     <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/cleaning-price-calculator</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/color-converter</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/compound-interest</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/compress-image-to-100kb</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/compress-image-to-10kb</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/compress-image-to-150kb</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/compress-image-to-15kb</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/compress-image-to-1mb</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/compress-image-to-200kb</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/compress-image-to-20kb</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/compress-image-to-25kb</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/compress-image-to-2mb</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/compress-image-to-300kb</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/compress-image-to-30kb</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/compress-image-to-40kb</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/compress-image-to-500kb</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/compress-image-to-50kb</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/compress-image-to-70kb</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/compress-signature-to-10kb</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/compress-signature-to-15kb</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/compress-signature-to-20kb</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/compress-signature-to-30kb</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/compress-signature-to-50kb</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/compress-to-kb</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/csv-to-json</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/date-calculator</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/discount</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/email-extractor</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/emi</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/faq-schema</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/fd</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/find-replace</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/gpa</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/gst</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://freetoolhub.app/tools/gst-calculator</loc>
     <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/hash-generator</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/html-escape</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/image-base64</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/image-compress</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/image-convert</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/image-grayscale</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/image-resize</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/image-rotate-flip</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://freetoolhub.app/tools/image-to-pdf</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://freetoolhub.app/tools/images-to-pdf</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/income-tax-calculator</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://freetoolhub.app/tools/invoice-generator</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://freetoolhub.app/tools/iupac-helper</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/json-diff</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/json-formatter</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/json-minifier</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/json-to-csv</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/json-to-xml</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/json-validator</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/jwt-decoder</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/keyword-density</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/lawn-mowing-price-calculator</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://freetoolhub.app/tools/linear-system</loc>
     <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/lorem-ipsum</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/margin</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/markdown-preview</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/marks</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://freetoolhub.app/tools/matrix-calc</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/meta-tags</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/mileage-deduction-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://freetoolhub.app/tools/mol-weight</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://freetoolhub.app/tools/number-theory</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/open-graph</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://freetoolhub.app/tools/passport-photo</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/password-generator</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://freetoolhub.app/tools/pdf-form-maker</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://freetoolhub.app/tools/pdf-merge</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://freetoolhub.app/tools/pdf-metadata</loc>
     <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://freetoolhub.app/tools/pdf-page-numbers</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://freetoolhub.app/tools/pdf-rotate</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://freetoolhub.app/tools/pdf-split</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://freetoolhub.app/tools/pdf-to-word</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://freetoolhub.app/tools/pdf-watermark</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/percentage-calculator</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://freetoolhub.app/tools/periodic-table</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/phone-extractor</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://freetoolhub.app/tools/physics-formulas</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://freetoolhub.app/tools/poly-solver</loc>
     <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/pomodoro</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/product-schema</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://freetoolhub.app/tools/qr-generator</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/random-number</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/rd</loc>
     <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/reading-time</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/regex-tester</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/remove-blank-lines</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/remove-duplicate-lines</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/remove-emojis</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/rental-property-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/reorder-point-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/reseller-profit-calculator</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://freetoolhub.app/tools/resume-builder</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/reverse-text</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/robots-txt</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/roi</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/salary</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/self-employment-tax-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://freetoolhub.app/tools/sequences</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/serp-preview</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/simple-interest</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/sip</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/slug</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/sort-lines</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/sql-formatter</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://freetoolhub.app/tools/stats-calc</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/stopwatch</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/text-cleaner</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/text-splitter</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://freetoolhub.app/tools/timer</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://freetoolhub.app/tools/trig-calc</loc>
-    <lastmod>2026-06-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
-    <loc>https://freetoolhub.app/tools/compress-image-to-10kb</loc>
-    <lastmod>2026-10-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://freetoolhub.app/tools/twitter-card</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
-    <loc>https://freetoolhub.app/tools/compress-image-to-15kb</loc>
-    <lastmod>2026-10-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://freetoolhub.app/tools/unit-converter</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
-    <loc>https://freetoolhub.app/tools/compress-image-to-20kb</loc>
-    <lastmod>2026-10-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://freetoolhub.app/tools/unix-timestamp</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
-    <loc>https://freetoolhub.app/tools/compress-image-to-25kb</loc>
-    <lastmod>2026-10-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://freetoolhub.app/tools/url-encode</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
-    <loc>https://freetoolhub.app/tools/compress-image-to-30kb</loc>
-    <lastmod>2026-10-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://freetoolhub.app/tools/url-extractor</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
-    <loc>https://freetoolhub.app/tools/compress-image-to-40kb</loc>
-    <lastmod>2026-10-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://freetoolhub.app/tools/utm-builder</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
-    <loc>https://freetoolhub.app/tools/compress-image-to-50kb</loc>
-    <lastmod>2026-10-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://freetoolhub.app/tools/uuid</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
-    <loc>https://freetoolhub.app/tools/compress-image-to-70kb</loc>
-    <lastmod>2026-10-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://freetoolhub.app/tools/word-counter</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
-    <loc>https://freetoolhub.app/tools/compress-image-to-100kb</loc>
-    <lastmod>2026-10-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://freetoolhub.app/tools/word-frequency</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
-    <loc>https://freetoolhub.app/tools/compress-image-to-150kb</loc>
-    <lastmod>2026-10-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://freetoolhub.app/tools/xml-formatter</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
-    <loc>https://freetoolhub.app/tools/compress-image-to-200kb</loc>
-    <lastmod>2026-10-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://freetoolhub.app/tools/yaml-to-json</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/compress-image-to-300kb</loc>
-    <lastmod>2026-10-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/compress-image-to-500kb</loc>
-    <lastmod>2026-10-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/compress-image-to-1mb</loc>
-    <lastmod>2026-10-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/compress-image-to-2mb</loc>
-    <lastmod>2026-10-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/compress-signature-to-10kb</loc>
-    <lastmod>2026-10-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/compress-signature-to-15kb</loc>
-    <lastmod>2026-10-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/compress-signature-to-20kb</loc>
-    <lastmod>2026-10-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/compress-signature-to-30kb</loc>
-    <lastmod>2026-10-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/compress-signature-to-50kb</loc>
-    <lastmod>2026-10-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://freetoolhub.app/tools/compress-to-kb</loc>
-    <lastmod>2026-10-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url><loc>https://freetoolhub.app/blog</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://freetoolhub.app/blog/photo-signature-rejected-fixes</loc><lastmod>2026-10-20</lastmod></url>
-  <url><loc>https://freetoolhub.app/blog/upsc-photo-signature-size</loc><lastmod>2026-10-20</lastmod></url>
-  <url><loc>https://freetoolhub.app/blog/ssc-cgl-signature-size</loc><lastmod>2026-10-20</lastmod></url>
-  <url><loc>https://freetoolhub.app/blog/passport-photo-size-india</loc><lastmod>2026-10-20</lastmod></url>
-  <url><loc>https://freetoolhub.app/blog/how-to-calculate-molar-mass</loc><lastmod>2026-10-20</lastmod></url>
-  <url><loc>https://freetoolhub.app/blog/balance-chemical-equations</loc><lastmod>2026-10-20</lastmod></url>
-  <url><loc>https://freetoolhub.app/blog/jee-main-2027-photo-signature-size</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://freetoolhub.app/blog/jpeg-xl-jxl-chrome-firefox</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://freetoolhub.app/blog/cm-kamal-yojana-up-status-check</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://freetoolhub.app/tools/reorder-point-calculator</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://freetoolhub.app/tools/self-employment-tax-calculator</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://freetoolhub.app/tools/mileage-deduction-calculator</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://freetoolhub.app/tools/rental-property-calculator</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://freetoolhub.app/embed</loc></url>
 </urlset>
