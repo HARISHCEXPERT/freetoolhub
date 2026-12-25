@@ -27,7 +27,7 @@
 .page-badge { display: inline-block; background: var(--indigo-light); color: var(--indigo); font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; margin-bottom: 8px; }
 </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PDF to Word Converter", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "description": "Extract text from PDF and convert to editable Word document free online. No signup, no server upload.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the PDF to Word converter free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, completely free with no signup and no limits on conversions."}}, {"@type": "Question", "name": "Is my PDF uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. All conversion happens in your browser. Your PDF files never leave your device."}}, {"@type": "Question", "name": "What is the output format?", "acceptedAnswer": {"@type": "Answer", "text": "Documents are converted to .docx format compatible with Microsoft Word, Google Docs, and LibreOffice."}}, {"@type": "Question", "name": "Will formatting be preserved?", "acceptedAnswer": {"@type": "Answer", "text": "Basic formatting like headings, paragraphs, and text styling is preserved. Complex layouts with tables and images may require minor adjustments."}}, {"@type": "Question", "name": "What is the maximum PDF size?", "acceptedAnswer": {"@type": "Answer", "text": "There is no strict size limit — it depends on your device memory. For best results, keep PDFs under 10MB."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the PDF to Word converter free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, completely free with no signup and no limits on conversions."}}, {"@type": "Question", "name": "Is my PDF uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. All conversion happens in your browser. Your PDF files never leave your device."}}, {"@type": "Question", "name": "What is the output format?", "acceptedAnswer": {"@type": "Answer", "text": "A .doc file that opens in Microsoft Word, Google Docs and LibreOffice, or a plain .txt file."}}, {"@type": "Question", "name": "Will formatting be preserved?", "acceptedAnswer": {"@type": "Answer", "text": "No. Only the text is taken out, line by line. Fonts, images, tables and columns are not kept."}}, {"@type": "Question", "name": "What is the maximum PDF size?", "acceptedAnswer": {"@type": "Answer", "text": "There is no strict size limit — it depends on your device memory. For best results, keep PDFs under 10MB."}}]}</script>
 </head>
 <body>
 <nav class="page-nav">
@@ -80,7 +80,8 @@
       </div>
       <div style="display:flex;gap:8px;">
         <button class="btn btn-secondary" style="padding:7px 14px;font-size:13px;" onclick="copyAll()">Copy All</button>
-        <button class="btn btn-primary" style="padding:7px 14px;font-size:13px;" onclick="downloadDoc()">Download .txt</button>
+        <button class="btn btn-primary" style="padding:7px 14px;font-size:13px;" onclick="downloadWord()">Download .doc</button>
+        <button class="btn btn-secondary" style="padding:7px 14px;font-size:13px;" onclick="downloadDoc()">.txt</button>
       </div>
     </div>
     <textarea id="extracted-text" placeholder="Extracted text will appear here..."></textarea>
@@ -125,7 +126,7 @@ async function handlePDF(input) {
 
     const page = await pdf.getPage(i);
     const content = await page.getTextContent();
-    const pageText = content.items.map(item => item.str).join(' ');
+    const pageText = content.items.map(item => item.str + (item.hasEOL ? '\n' : '')).join('');
     fullText += `--- Page ${i} ---\n${pageText}\n\n`;
   }
 
@@ -144,10 +145,25 @@ function copyAll() {
   });
 }
 
+function saveBlob(blob, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+/* Word opens HTML saved with a .doc extension as a normal editable document */
+function downloadWord() {
+  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const body = document.getElementById('extracted-text').value.split('\n').map(l => '<p>' + (esc(l) || '&nbsp;') + '</p>').join('');
+  const doc = '\ufeff<html xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"></head><body>' + body + '</body></html>';
+  saveBlob(new Blob([doc], { type: 'application/msword' }), fileName + '.doc');
+}
+
 function downloadDoc() {
   const text = document.getElementById('extracted-text').value;
   const blob = new Blob([text], { type: 'text/plain' });
-  downloadBlob(blob, fileName + '-extracted.txt');
+  saveBlob(blob, fileName + '-extracted.txt');
 }
 
 const zone = document.getElementById('upload-zone');
